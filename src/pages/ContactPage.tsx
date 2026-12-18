@@ -64,7 +64,7 @@ export default function ContactPage() {
             Let&apos;s make something meaningful.
           </h1>
           <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
-            Share what you are building or improving—from a targeted remote fix to a boutique storefront, pharmacy portal, custom ERP, or office network. We review every brief personally.
+            Tell us what is slowing your week down or what you want to launch next—whether it is a quick remote fix, a boutique or pharmacy site, a custom ERP, or an office network. A real engineer reads and replies to every note.
           </p>
 
           <div className="border-t border-outline pt-5 flex flex-col gap-3 text-sm">

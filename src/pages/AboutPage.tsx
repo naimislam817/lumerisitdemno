@@ -9,13 +9,13 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col gap-6">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
-              Philosophy · {BRAND.domain}
+              Our Studio · {BRAND.domain}
             </span>
             <h1 className="font-display text-4xl sm:text-6xl leading-[1.06] text-charcoal">
-              Technology should serve people,<br />not complicate work.
+              Technology should feel clear,<br />never exhausting.
             </h1>
             <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
-              Lumeris IT is an Australian-based, remote-first technology studio serving clients locally and globally via direct engagements, Fiverr, and Upwork—pairing senior human ownership with AI-accelerated engineering.
+              Too many businesses end up stuck between bloated agencies that overcomplicate simple jobs and anonymous freelancers who disappear after launch. We started Lumeris IT in Australia to offer a steadier alternative—remote-first engineers you can reach directly via lumerisit.com.au, Fiverr, or Upwork.
             </p>
             <div className="border-t border-outline divide-y divide-outline pt-2">
               {WORKING_PRINCIPLES.map((p, idx) => (

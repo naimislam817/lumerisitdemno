@@ -16,20 +16,20 @@ import {
 
 const WHY_POINTS = [
   {
-    title: 'Human-Led Communication',
-    desc: 'Direct, plain-spoken collaboration with senior engineers who explain trade-offs clearly—never automated ticket loops.',
+    title: 'You Talk to the People Doing the Work',
+    desc: 'No account-manager relay races or canned helpdesk scripts. You speak plainly with the engineers designing and shipping your solution.',
   },
   {
-    title: 'AI-Enhanced Execution',
-    desc: 'Modern AI workflows accelerate prototyping, testing, and automation while humans review every architectural decision.',
+    title: 'AI Speed, Human Judgement',
+    desc: 'AI helps us clear repetitive setup and test edge cases quickly, while experienced engineers own architecture, security, and final polish.',
   },
   {
-    title: 'Business-First Thinking',
-    desc: 'Every website, custom ERP, or network integration starts with your commercial goals and daily workflows.',
+    title: 'Small Fixes & Full Builds Welcome',
+    desc: 'Whether you need a broken checkout sorted before Monday trade or a complete ERP and branch network, every job gets proper care.',
   },
   {
-    title: 'Documented Governance',
-    desc: 'Written SOW milestones, clean source-code ownership, and long-term accountability after launch day.',
+    title: 'Written Scopes & Clean Handover',
+    desc: 'We document milestones in everyday English, keep your accounts in your own name, and stay available long after launch day.',
   },
 ];
 
@@ -247,6 +247,9 @@ export default function HomePage() {
                 <p className="text-sm text-on-surface-variant leading-relaxed">
                   {activeService.description}
                 </p>
+                <p className="text-xs text-charcoal bg-mist/70 border-l-2 border-clay px-3 py-2">
+                  <strong className="font-semibold">When teams call us:</strong> {activeService.scenario}
+                </p>
                 <div className="flex flex-wrap gap-1.5">
                   {activeService.stack.map((tech) => (
                     <span
@@ -322,7 +325,7 @@ export default function HomePage() {
               </div>
               <div className="lg:col-span-4 flex flex-col gap-3 lg:items-end">
                 <p className="text-sm text-on-surface-variant lg:text-right">
-                  Conceptual demonstrations illustrating our design and engineering standards—clearly distinguished from completed client work.
+                  Every example below is a conceptual Demonstration Project showing how we solve everyday operational problems—never presented as a past client claim.
                 </p>
                 <Link
                   to="/work"
@@ -590,11 +593,11 @@ export default function HomePage() {
                   Why Lumeris IT
                 </span>
                 <h2 className="font-display text-4xl sm:text-5xl text-ivory mt-2 leading-[1.06]">
-                  Built for clarity,<br />accountable after launch.
+                  Thoughtful people behind<br />dependable systems.
                 </h2>
               </div>
               <p className="lg:col-span-5 text-sm sm:text-base text-sage leading-relaxed">
-                Operating remote-first from Australia across AEST/AWST and global time zones, whether engaged directly via lumerisit.com.au or through Fiverr and Upwork.
+                We built Lumeris IT in Australia as a remote-first studio so businesses and founders everywhere—whether hiring via lumerisit.com.au, Fiverr, or Upwork—can work directly with calm, capable engineers.
               </p>
             </div>
 

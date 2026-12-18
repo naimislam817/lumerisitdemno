@@ -81,6 +81,9 @@ export default function ServicesPage() {
                 <p className="text-base sm:text-lg text-charcoal leading-relaxed">
                   {s.description}
                 </p>
+                <p className="text-sm text-on-surface-variant border-l-2 border-clay pl-3.5 py-0.5">
+                  <strong className="text-charcoal font-semibold">Everyday scenario:</strong> {s.scenario}
+                </p>
 
                 <div className="border-t border-outline pt-5">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-3">
