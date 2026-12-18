@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #111111;
+  --color-on-primary: #ffffff;
+  --color-signature-gold: #d6a83d;
+  --color-on-signature-gold: #111111;
+  --color-gold-tint: #ffefd4;
+  --color-on-gold-tint: #261a00;
+  --color-warm-white: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-surface-container: #f2f1ed;
+  --color-on-surface: #111111;
+  --color-on-surface-variant: #666666;
+  --color-outline: #e9e7e1;
+  --color-dark-section: #171717;
+  --color-on-dark-section: #f7f6f2;
+  --color-dark-surface-card: #222222;
+  --color-dark-muted: #adabaa;
+
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-headline: "Manrope", system-ui, sans-serif;
+  --font-title: "Manrope", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-label: "Inter", system-ui, sans-serif;
+  --font-script: "Caveat", "Segoe Script", cursive;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+}
+
+.lr-twinkle {
+  animation: lr-twinkle 6s ease-in-out infinite;
+}
+
+.lr-panel {
+  background: radial-gradient(ellipse at 30% 20%, #fff6de 0%, #f7f6f2 55%, #efede6 100%);
+}
+
+@keyframes lr-twinkle {
+  0%, 100% { opacity: 0.85; transform: scale(1) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
