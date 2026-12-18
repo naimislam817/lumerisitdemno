@@ -55,7 +55,7 @@ export default function IndustriesPage() {
             })}
           </div>
 
-          <aside className="lg:col-span-5 lg:col-start-8 bg-forest text-ivory lg:sticky lg:top-28 border border-sage/25">
+          <aside key={selected.slug} className="panel-fade lg:col-span-5 lg:col-start-8 bg-forest text-ivory lg:sticky lg:top-28 border border-sage/25">
             <div className="aspect-[16/9] border-b border-sage/20">
               <EditorialArt variant={selected.art} />
             </div>

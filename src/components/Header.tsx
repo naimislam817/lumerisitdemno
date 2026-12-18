@@ -9,10 +9,10 @@ interface HeaderProps {
 }
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `relative font-label text-sm font-semibold py-1.5 transition-colors ${
+  `relative font-label text-sm font-semibold py-1.5 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-clay after:origin-left after:transition-transform after:duration-300 after:ease-out ${
     isActive
-      ? 'text-forest after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-clay'
-      : 'text-on-surface-variant hover:text-forest'
+      ? 'text-forest after:scale-x-100'
+      : 'text-on-surface-variant hover:text-forest after:scale-x-0 hover:after:scale-x-100'
   }`;
 
 export function Header({ onOpenCommand }: HeaderProps) {
@@ -61,7 +61,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
               <ChevronDown className="w-3.5 h-3.5" />
             </NavLink>
             {openMenu === 'services' && (
-              <div className="absolute left-0 top-full pt-2 w-80 z-50">
+              <div className="panel-fade absolute left-0 top-full pt-2 w-80 z-50">
                 <div className="bg-surface border border-outline rounded-md shadow-lg p-2 flex flex-col gap-0.5">
                   <Link
                     to="/services"
@@ -101,7 +101,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
               <ChevronDown className="w-3.5 h-3.5" />
             </NavLink>
             {openMenu === 'industries' && (
-              <div className="absolute left-0 top-full pt-2 w-64 z-50">
+              <div className="panel-fade absolute left-0 top-full pt-2 w-64 z-50">
                 <div className="bg-surface border border-outline rounded-md shadow-lg p-2 flex flex-col gap-0.5">
                   <Link
                     to="/industries"

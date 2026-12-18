@@ -3,9 +3,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 interface RevealProps {
   children: ReactNode;
   className?: string;
+  delayMs?: number;
 }
 
-export function Reveal({ children, className = '' }: RevealProps) {
+export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -31,8 +32,13 @@ export function Reveal({ children, className = '' }: RevealProps) {
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+      style={{
+        transitionDuration: '720ms',
+        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        transitionDelay: `${delayMs}ms`,
+      }}
+      className={`transition-[opacity,transform] ${
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
       } ${className}`}
     >
       {children}

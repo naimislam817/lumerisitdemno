@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { ArrowRight, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/agency';
 import { EditorialArt } from '../components/EditorialArt';
+import { ParallaxImage } from '../components/ParallaxImage';
 
 const CATEGORIES = [
   'All',
@@ -17,6 +18,7 @@ const CATEGORIES = [
 export default function WorkPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('All');
+  const [modalView, setModalView] = useState<'brief' | 'diagram'>('brief');
 
   const activeId = searchParams.get('project');
   const activeProject = useMemo(
@@ -29,8 +31,20 @@ export default function WorkPage() {
     [category],
   );
 
-  const openProject = (p: ProjectItem) => setSearchParams({ project: p.id });
+  const openProject = (p: ProjectItem) => {
+    setModalView('brief');
+    setSearchParams({ project: p.id });
+  };
   const closeProject = () => setSearchParams({});
+
+  useEffect(() => {
+    if (!activeProject) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSearchParams({});
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeProject, setSearchParams]);
 
   return (
     <>
@@ -72,17 +86,12 @@ export default function WorkPage() {
               className="group py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
             >
               <div
-                className={`border border-outline overflow-hidden aspect-[16/10] bg-ivory ${
+                className={`border border-outline aspect-[16/10] bg-ivory ${
                   idx % 2 === 0 ? 'lg:col-span-6' : 'lg:col-span-6 lg:order-2'
                 }`}
               >
                 {proj.image ? (
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    className="w-full h-full object-cover editorial-photo"
-                    loading="lazy"
-                  />
+                  <ParallaxImage src={proj.image} alt={proj.title} intensity={12} />
                 ) : (
                   <EditorialArt variant={proj.art} className="editorial-photo" />
                 )}
@@ -147,11 +156,11 @@ export default function WorkPage() {
           aria-label={activeProject.title}
         >
           <div
-            className="w-full max-w-xl bg-surface border border-outline shadow-2xl overflow-hidden"
+            className="modal-enter w-full max-w-xl bg-surface border border-outline shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="aspect-[16/7] border-b border-outline bg-ivory">
-              {activeProject.image ? (
+              {modalView === 'brief' && activeProject.image ? (
                 <img src={activeProject.image} alt={activeProject.title} className="w-full h-full object-cover" />
               ) : (
                 <EditorialArt variant={activeProject.art} />
@@ -178,27 +187,44 @@ export default function WorkPage() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 text-sm text-on-surface-variant bg-ivory p-4 border border-outline">
-                <p>
-                  <strong className="text-charcoal">Challenge:</strong> {activeProject.challenge}
-                </p>
-                <p>
-                  <strong className="text-charcoal">Proposed Solution:</strong> {activeProject.solution}
-                </p>
+              <div className="inline-flex border border-outline bg-ivory p-0.5 w-fit">
+                {(['brief', 'diagram'] as const).map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setModalView(tab)}
+                    className={`px-3 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
+                      modalView === tab ? 'bg-forest text-white' : 'text-on-surface-variant hover:text-charcoal'
+                    }`}
+                  >
+                    {tab === 'brief' ? 'Scenario Brief' : 'Architecture View'}
+                  </button>
+                ))}
               </div>
 
-              <div>
-                <h3 className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-2">
-                  Key Architectural Features
-                </h3>
-                <ul className="flex flex-col gap-2">
-                  {activeProject.features.map((f) => (
-                    <li key={f} className="text-sm text-charcoal border-l-2 border-clay pl-3">
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {modalView === 'brief' ? (
+                <div key="brief" className="panel-fade grid grid-cols-1 gap-3 text-sm text-on-surface-variant bg-ivory p-4 border border-outline">
+                  <p>
+                    <strong className="text-charcoal">Challenge:</strong> {activeProject.challenge}
+                  </p>
+                  <p>
+                    <strong className="text-charcoal">Proposed Solution:</strong> {activeProject.solution}
+                  </p>
+                </div>
+              ) : (
+                <div key="diagram" className="panel-fade">
+                  <h3 className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-2">
+                    Key Architectural Features
+                  </h3>
+                  <ul className="flex flex-col gap-2">
+                    {activeProject.features.map((f) => (
+                      <li key={f} className="text-sm text-charcoal border-l-2 border-clay pl-3">
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-outline">
                 <div className="flex flex-wrap gap-1.5">

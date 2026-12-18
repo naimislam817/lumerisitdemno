@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useState } from 'react';
-import { Outlet, ScrollRestoration, useNavigation, useSearchParams } from 'react-router';
+import { Outlet, ScrollRestoration, useLocation, useNavigation, useSearchParams } from 'react-router';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { CommandPalette } from '../components/CommandPalette';
@@ -13,6 +13,7 @@ export default function RootLayout() {
     () => import.meta.env.DEV || searchParams.get('studio') === '1',
   );
   const navigation = useNavigation();
+  const location = useLocation();
   const isNavigating = navigation.state === 'loading';
 
   useEffect(() => {
@@ -55,7 +56,9 @@ export default function RootLayout() {
             </div>
           }
         >
-          <Outlet />
+          <div key={location.pathname} className="page-enter">
+            <Outlet />
+          </div>
         </Suspense>
       </main>
 

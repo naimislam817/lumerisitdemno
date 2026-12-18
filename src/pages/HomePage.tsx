@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Plus } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
+import { ParallaxImage } from '../components/ParallaxImage';
 import { EditorialArt } from '../components/EditorialArt';
 import { ScopeEstimator } from '../components/ScopeEstimator';
 import {
@@ -37,6 +38,7 @@ export default function HomePage() {
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [activeIndustryIdx, setActiveIndustryIdx] = useState(0);
   const [activeStageIdx, setActiveStageIdx] = useState(0);
+  const [leadView, setLeadView] = useState<'overview' | 'flow'>('overview');
 
   const activeService = SERVICES[activeServiceIdx];
   const activeIndustry = INDUSTRIES[activeIndustryIdx];
@@ -97,12 +99,12 @@ export default function HomePage() {
 
           <div className="lg:col-span-5">
             <div className="group relative">
-              <div className="overflow-hidden aspect-[4/5] bg-mist border border-outline">
-                <img
+              <div className="aspect-[4/5] bg-mist border border-outline">
+                <ParallaxImage
                   src="/images/hero.jpg"
                   alt="Lumeris IT consultants collaborating in a sunlit remote-first studio"
-                  className="w-full h-full object-cover editorial-photo"
                   loading="eager"
+                  intensity={16}
                 />
               </div>
               <div className="hidden sm:block bg-ivory border border-outline p-5 max-w-[270px] -mt-14 -ml-6 relative z-10">
@@ -139,12 +141,11 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-14 items-start">
               {/* Pathway 1: Businesses */}
               <article className="group lg:col-span-6 flex flex-col gap-6">
-                <div className="overflow-hidden aspect-[16/10] bg-ivory border border-outline">
-                  <img
+                <div className="aspect-[16/10] bg-ivory border border-outline">
+                  <ParallaxImage
                     src={AUDIENCE_PATHWAYS[0].image}
                     alt="Businesses digital transformation pathway"
-                    className="w-full h-full object-cover editorial-photo"
-                    loading="lazy"
+                    intensity={12}
                   />
                 </div>
                 <div className="flex flex-col gap-3">
@@ -178,12 +179,11 @@ export default function HomePage() {
 
               {/* Pathway 2: Individuals & Founders (Offset downward for editorial asymmetry) */}
               <article className="group lg:col-span-5 lg:col-start-8 lg:mt-20 flex flex-col gap-6">
-                <div className="overflow-hidden aspect-[4/3] bg-ivory border border-outline">
-                  <img
+                <div className="aspect-[4/3] bg-ivory border border-outline">
+                  <ParallaxImage
                     src={AUDIENCE_PATHWAYS[1].image}
                     alt="Individuals and startup founders pathway"
-                    className="w-full h-full object-cover editorial-photo"
-                    loading="lazy"
+                    intensity={12}
                   />
                 </div>
                 <div className="flex flex-col gap-3">
@@ -234,7 +234,7 @@ export default function HomePage() {
                 </h2>
               </div>
 
-              <div className="border-t border-outline pt-6 flex flex-col gap-4">
+              <div key={activeService.slug} className="panel-fade border-t border-outline pt-6 flex flex-col gap-4">
                 <div className="aspect-[16/9] border border-outline overflow-hidden">
                   <EditorialArt variant={activeService.art} />
                 </div>
@@ -337,15 +337,41 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Lead Full-Width Spread */}
+            {/* Lead Full-Width Spread with Interactive View Switcher */}
             <article className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-7 overflow-hidden aspect-[16/10] bg-ivory border border-outline">
-                <img
-                  src={leadProject.image}
-                  alt={leadProject.title}
-                  className="w-full h-full object-cover editorial-photo"
-                  loading="lazy"
-                />
+              <div className="lg:col-span-7 flex flex-col gap-3">
+                <div className="aspect-[16/10] bg-ivory border border-outline">
+                  {leadView === 'overview' ? (
+                    <ParallaxImage
+                      src={leadProject.image!}
+                      alt={leadProject.title}
+                      intensity={14}
+                    />
+                  ) : (
+                    <div className="panel-fade w-full h-full">
+                      <EditorialArt variant={leadProject.art} />
+                    </div>
+                  )}
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">
+                    Interactive Preview
+                  </span>
+                  <div className="inline-flex border border-outline bg-ivory p-0.5">
+                    {(['overview', 'flow'] as const).map((tab) => (
+                      <button
+                        key={tab}
+                        type="button"
+                        onClick={() => setLeadView(tab)}
+                        className={`px-3 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
+                          leadView === tab ? 'bg-forest text-white' : 'text-on-surface-variant hover:text-charcoal'
+                        }`}
+                      >
+                        {tab === 'overview' ? 'Studio Context' : 'System Flow'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
               <div className="lg:col-span-5 flex flex-col gap-4">
                 <div className="flex items-center gap-3">
@@ -359,14 +385,25 @@ export default function HomePage() {
                 <h3 className="font-display text-3xl sm:text-4xl text-charcoal leading-tight">
                   {leadProject.title}
                 </h3>
-                <div className="border-t border-outline pt-4 flex flex-col gap-3 text-sm text-on-surface-variant">
-                  <p>
-                    <strong className="text-charcoal font-semibold">Challenge:</strong> {leadProject.challenge}
-                  </p>
-                  <p>
-                    <strong className="text-charcoal font-semibold">Proposed Solution:</strong> {leadProject.solution}
-                  </p>
-                </div>
+                {leadView === 'overview' ? (
+                  <div key="overview" className="panel-fade border-t border-outline pt-4 flex flex-col gap-3 text-sm text-on-surface-variant">
+                    <p>
+                      <strong className="text-charcoal font-semibold">Challenge:</strong> {leadProject.challenge}
+                    </p>
+                    <p>
+                      <strong className="text-charcoal font-semibold">Proposed Solution:</strong> {leadProject.solution}
+                    </p>
+                  </div>
+                ) : (
+                  <ul key="flow" className="panel-fade border-t border-outline pt-4 flex flex-col gap-2 text-sm text-charcoal">
+                    {leadProject.features.map((f, i) => (
+                      <li key={f} className="flex items-baseline gap-2.5">
+                        <span className="font-mono text-[11px] text-clay">0{i + 1}</span>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <div className="flex flex-wrap gap-2 pt-1">
                   {leadProject.stack.map((tech) => (
                     <span key={tech} className="font-mono text-[11px] px-2.5 py-1 bg-ivory border border-outline text-charcoal">
@@ -469,7 +506,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 lg:col-start-8 lg:sticky lg:top-28 flex flex-col gap-6 pt-2">
+            <div key={activeIndustry.slug} className="panel-fade lg:col-span-5 lg:col-start-8 lg:sticky lg:top-28 flex flex-col gap-6 pt-2">
               <div className="aspect-[16/10] border border-outline overflow-hidden">
                 <EditorialArt variant={activeIndustry.art} />
               </div>
@@ -520,9 +557,14 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Continuous Horizontal Track */}
+            {/* Continuous Horizontal Track with Animated Progress */}
             <div className="relative">
               <div className="hidden md:block absolute top-5 inset-x-0 h-[1px] bg-outline" aria-hidden="true" />
+              <div
+                className="hidden md:block absolute top-5 left-0 h-[1.5px] bg-clay transition-all duration-500 ease-out"
+                style={{ width: `${(activeStageIdx / (PROCESS_STAGES.length - 1)) * 84}%` }}
+                aria-hidden="true"
+              />
               <div className="grid grid-cols-2 md:grid-cols-5 gap-6 relative">
                 {PROCESS_STAGES.map((st, idx) => {
                   const active = idx === activeStageIdx;
@@ -555,7 +597,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="border-t border-outline pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div key={activeStage.num} className="panel-fade border-t border-outline pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-7">
                 <span className="font-mono text-xs uppercase tracking-widest text-clay">
                   Stage {activeStage.num} — {activeStage.title}
@@ -602,12 +644,11 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              <div className="lg:col-span-5 overflow-hidden aspect-[4/5] border border-sage/25">
-                <img
+              <div className="group lg:col-span-5 aspect-[4/5] border border-sage/25">
+                <ParallaxImage
                   src="/images/global.jpg"
                   alt="Remote technology engineering collaboration across Australian and international time zones"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
+                  intensity={15}
                 />
               </div>
               <div className="lg:col-span-7 divide-y divide-sage/25 border-t border-sage/25">
@@ -685,7 +726,7 @@ export default function HomePage() {
                     <span>{item.q}</span>
                     <Plus className="w-4 h-4 text-on-surface-variant shrink-0 transition-transform group-open:rotate-45" />
                   </summary>
-                  <p className="pt-3 pr-8 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                  <p className="accordion-body pt-3 pr-8 text-sm sm:text-base text-on-surface-variant leading-relaxed">
                     {item.a}
                   </p>
                 </details>
