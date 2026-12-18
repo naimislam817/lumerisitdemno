@@ -23,6 +23,7 @@
   --color-ivory: var(--lumeris-ivory);
   --color-charcoal: var(--lumeris-charcoal);
   --color-clay: var(--lumeris-clay);
+  --color-clay-ink: color-mix(in srgb, var(--lumeris-clay) 55%, var(--lumeris-charcoal));
   --color-lime: var(--lumeris-lime);
   --color-surface: var(--lumeris-white);
   --color-mist: var(--lumeris-mist);

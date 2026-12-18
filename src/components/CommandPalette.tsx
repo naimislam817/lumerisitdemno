@@ -111,7 +111,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                 className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-mist transition-colors cursor-pointer"
               >
                 <div>
-                  <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-clay">
+                  <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-clay-ink">
                     {item.group}
                   </span>
                   <p className="text-sm font-medium text-charcoal">{item.label}</p>

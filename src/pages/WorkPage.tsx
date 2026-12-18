@@ -50,10 +50,10 @@ export default function WorkPage() {
     <>
       <section className="bg-ivory border-b border-outline py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-5">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
             Demonstration Portfolio
           </span>
-          <h1 className="font-display text-4xl sm:text-6xl leading-[1.06] text-charcoal max-w-4xl">
+          <h1 className="font-display text-[38px] sm:text-6xl leading-[1.06] text-charcoal max-w-4xl">
             Architectural showcases across<br />web, ERP, and networks.
           </h1>
           <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
@@ -156,7 +156,7 @@ export default function WorkPage() {
           aria-label={activeProject.title}
         >
           <div
-            className="modal-enter w-full max-w-xl bg-surface border border-outline shadow-2xl overflow-hidden"
+            className="modal-enter w-full max-w-xl max-h-[90vh] overflow-y-auto bg-surface border border-outline shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="aspect-[16/7] border-b border-outline bg-ivory">

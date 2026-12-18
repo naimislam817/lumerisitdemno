@@ -57,7 +57,7 @@ export default function HomePage() {
               Human-led · AI-powered · Built around your business
             </p>
 
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-[72px] leading-[1.02] tracking-tight text-charcoal">
+            <h1 className="font-display text-[40px] sm:text-6xl lg:text-[72px] leading-[1.03] tracking-tight text-charcoal">
               Technology with a<br />
               <span className="italic text-forest">human</span> perspective.
             </h1>
@@ -114,7 +114,7 @@ export default function HomePage() {
                 />
               </div>
               <div className="hidden sm:block bg-ivory border border-outline p-5 max-w-[270px] -mt-14 -ml-6 relative z-10">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-clay">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-clay-ink">
                   lumerisit.com.au
                 </p>
                 <p className="text-sm font-medium text-charcoal mt-1 leading-snug">
@@ -132,7 +132,7 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-5 lg:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-14 border-b border-outline items-end">
               <div className="lg:col-span-7">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
                   Who We Partner With
                 </span>
                 <h2 className="font-display text-4xl sm:text-5xl text-charcoal mt-2 leading-[1.08]">
@@ -155,7 +155,7 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="flex flex-col gap-3">
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-clay">
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-clay-ink">
                     01 · {AUDIENCE_PATHWAYS[0].eyebrow}
                   </span>
                   <h3 className="font-display text-3xl sm:text-4xl text-charcoal">
@@ -193,7 +193,7 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="flex flex-col gap-3">
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-clay">
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-clay-ink">
                     02 · {AUDIENCE_PATHWAYS[1].eyebrow}
                   </span>
                   <h3 className="font-display text-3xl sm:text-4xl text-charcoal">
@@ -232,7 +232,7 @@ export default function HomePage() {
             {/* Sticky Left Manifesto + Active Practice Dossier */}
             <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-6">
               <div>
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
                   Capabilities
                 </span>
                 <h2 className="font-display text-4xl sm:text-5xl text-charcoal mt-2 leading-[1.06]">
@@ -245,7 +245,7 @@ export default function HomePage() {
                   <EditorialArt variant={activeService.art} />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-clay">PRACTICE {activeService.num}</span>
+                  <span className="font-mono text-xs text-clay-ink">PRACTICE {activeService.num}</span>
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[10px] px-2 py-0.5 border border-outline bg-ivory text-on-surface-variant">
                       {activeService.bestFor}
@@ -306,7 +306,7 @@ export default function HomePage() {
                     <div className="flex items-start gap-5 sm:gap-7">
                       <span
                         className={`font-mono text-xs pt-2 transition-colors ${
-                          isActive ? 'text-clay font-semibold' : 'text-on-surface-variant'
+                          isActive ? 'text-clay-ink font-semibold' : 'text-on-surface-variant'
                         }`}
                       >
                         {s.num}
@@ -335,7 +335,7 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 border-b border-outline">
               <div className="lg:col-span-8">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
                   Architectural Showcases
                 </span>
                 <h2 className="font-display text-4xl sm:text-5xl text-charcoal mt-2 leading-[1.08]">
@@ -417,7 +417,7 @@ export default function HomePage() {
                   <ul key="flow" className="panel-fade border-t border-outline pt-4 flex flex-col gap-2 text-sm text-charcoal">
                     {leadProject.features.map((f, i) => (
                       <li key={f} className="flex items-baseline gap-2.5">
-                        <span className="font-mono text-[11px] text-clay">0{i + 1}</span>
+                        <span className="font-mono text-[11px] text-clay-ink">0{i + 1}</span>
                         <span>{f}</span>
                       </li>
                     ))}
@@ -487,7 +487,7 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-6 flex flex-col gap-8">
               <div>
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
                   Industries
                 </span>
                 <h2 className="font-display text-4xl sm:text-5xl text-charcoal mt-2 leading-[1.08]">
@@ -509,7 +509,7 @@ export default function HomePage() {
                       }`}
                     >
                       <div className="flex items-baseline gap-4">
-                        <span className="font-mono text-xs text-clay">0{idx + 1}</span>
+                        <span className="font-mono text-xs text-clay-ink">0{idx + 1}</span>
                         <span className={`font-display text-2xl sm:text-3xl ${active ? 'italic text-forest' : ''}`}>
                           {ind.name}
                         </span>
@@ -530,7 +530,7 @@ export default function HomePage() {
                 <EditorialArt variant={activeIndustry.art} />
               </div>
               <div className="flex flex-col gap-3">
-                <span className="font-mono text-xs uppercase tracking-widest text-clay">
+                <span className="font-mono text-xs uppercase tracking-widest text-clay-ink">
                   Sector Brief · {activeIndustry.name}
                 </span>
                 <p className="text-base sm:text-lg text-charcoal leading-relaxed">
@@ -564,7 +564,7 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
               <div className="lg:col-span-7">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
                   How We Work
                 </span>
                 <h2 className="font-display text-4xl sm:text-5xl text-charcoal mt-2 leading-[1.08]">
@@ -618,7 +618,7 @@ export default function HomePage() {
 
             <div key={activeStage.num} className="panel-fade border-t border-outline pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-7">
-                <span className="font-mono text-xs uppercase tracking-widest text-clay">
+                <span className="font-mono text-xs uppercase tracking-widest text-clay-ink">
                   Stage {activeStage.num} — {activeStage.title}
                 </span>
                 <p className="font-display text-2xl sm:text-3xl text-charcoal mt-2 leading-snug">
@@ -691,7 +691,7 @@ export default function HomePage() {
         <section className="bg-ivory border-b border-outline py-20 lg:py-24">
           <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-10">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
                 Trust &amp; Working Principles
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-charcoal mt-2">
@@ -707,7 +707,7 @@ export default function HomePage() {
                     idx > 0 ? 'lg:border-l lg:border-outline lg:pl-6' : ''
                   }`}
                 >
-                  <span className="font-mono text-xs text-clay">0{idx + 1}</span>
+                  <span className="font-mono text-xs text-clay-ink">0{idx + 1}</span>
                   <h3 className="font-title text-base font-bold text-charcoal">{p.title}</h3>
                   <p className="text-sm text-on-surface-variant leading-relaxed">{p.desc}</p>
                 </div>
@@ -728,7 +728,7 @@ export default function HomePage() {
                 ['03 · Written Milestone Scope', 'Agree on clear deliverables whether it is a single afternoon task or a multi-phase build.'],
               ].map(([step, text]) => (
                 <div key={step} className="flex flex-col gap-1">
-                  <span className="font-mono text-xs text-clay">{step}</span>
+                  <span className="font-mono text-xs text-clay-ink">{step}</span>
                   <p className="text-sm text-on-surface-variant leading-relaxed">{text}</p>
                 </div>
               ))}
@@ -743,7 +743,7 @@ export default function HomePage() {
         <section className="bg-ivory border-b border-outline py-20">
           <div className="max-w-4xl mx-auto px-5 lg:px-10 flex flex-col gap-8">
             <div>
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
                 Questions &amp; Answers
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-charcoal mt-2">
@@ -770,7 +770,7 @@ export default function HomePage() {
       {/* FINAL CTA */}
       <section className="bg-mist py-24 lg:py-32">
         <div className="max-w-4xl mx-auto px-5 text-center flex flex-col items-center gap-6">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
             Start a Project
           </span>
           <h2 className="font-display text-4xl sm:text-6xl leading-[1.06] text-charcoal">

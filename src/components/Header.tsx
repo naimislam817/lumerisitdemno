@@ -22,8 +22,18 @@ export function Header({ onOpenCommand }: HeaderProps) {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 14);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        setOpenMenu(null);
+      }
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKey);
+    };
   }, []);
 
   return (
@@ -142,10 +152,10 @@ export function Header({ onOpenCommand }: HeaderProps) {
             type="button"
             onClick={onOpenCommand}
             aria-label="Quick search (Ctrl+K)"
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-sm border border-outline bg-surface text-xs text-on-surface-variant hover:border-forest hover:bg-mist transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-sm border border-outline bg-surface text-xs text-on-surface-variant hover:border-forest hover:bg-mist transition-colors cursor-pointer"
           >
-            <Search className="w-3.5 h-3.5" />
-            <kbd className="font-mono text-[10px] font-medium">⌘K</kbd>
+            <Search className="w-3.5 h-3.5 shrink-0" />
+            <kbd className="font-mono text-[10px] font-medium tracking-wide">⌘K</kbd>
           </button>
 
           <Link

@@ -1,20 +1,30 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { INDUSTRIES } from '../data/agency';
 import { EditorialArt } from '../components/EditorialArt';
 
 export default function IndustriesPage() {
-  const [selected, setSelected] = useState(INDUSTRIES[0]);
+  const { hash } = useLocation();
+  const [selected, setSelected] = useState(() => {
+    const slug = hash.replace('#', '');
+    return INDUSTRIES.find((i) => i.slug === slug) ?? INDUSTRIES[0];
+  });
+
+  useEffect(() => {
+    const slug = hash.replace('#', '');
+    const match = INDUSTRIES.find((i) => i.slug === slug);
+    if (match) setSelected(match);
+  }, [hash]);
 
   return (
     <>
       <section className="bg-ivory border-b border-outline py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-5">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
             Sector Playbooks
           </span>
-          <h1 className="font-display text-4xl sm:text-6xl leading-[1.06] text-charcoal max-w-4xl">
+          <h1 className="font-display text-[38px] sm:text-6xl leading-[1.06] text-charcoal max-w-4xl">
             Digital infrastructure tailored to<br />how your industry works.
           </h1>
           <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
@@ -39,7 +49,7 @@ export default function IndustriesPage() {
                   }`}
                 >
                   <div className="flex items-start gap-4">
-                    <span className="font-mono text-xs text-clay pt-1.5">0{idx + 1}</span>
+                    <span className="font-mono text-xs text-clay-ink pt-1.5">0{idx + 1}</span>
                     <div>
                       <h2 className={`font-display text-2xl sm:text-3xl ${active ? 'text-forest italic' : 'text-charcoal'}`}>
                         {ind.name}

@@ -72,10 +72,10 @@ export default function ContactPage() {
       <div className="max-w-5xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay font-medium">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink font-medium">
               Start a Conversation
             </span>
-            <h1 className="font-display text-4xl sm:text-5xl leading-[1.08] text-charcoal mt-2">
+            <h1 className="font-display text-[38px] sm:text-5xl leading-[1.08] text-charcoal mt-2">
               Let&apos;s make something meaningful.
             </h1>
             <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed mt-3">
@@ -119,7 +119,7 @@ export default function ContactPage() {
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="w-6 h-6 text-forest shrink-0" />
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-clay">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-clay-ink">
                     Brief Prepared · Ref {actionData.refId}
                   </p>
                   <h2 className="font-display text-3xl text-charcoal">Ready to Send</h2>

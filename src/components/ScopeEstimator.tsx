@@ -65,7 +65,7 @@ export function ScopeEstimator() {
     <div className="bg-surface border border-outline p-6 sm:p-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b border-outline items-end">
         <div className="lg:col-span-7">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
             Interactive Project Planner
           </span>
           <h3 className="font-display text-3xl sm:text-4xl text-charcoal mt-1">

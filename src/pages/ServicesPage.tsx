@@ -25,10 +25,10 @@ export default function ServicesPage() {
     <>
       <section className="bg-ivory border-b border-outline py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-6">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
             Capabilities · A to Z Delivery
           </span>
-          <h1 className="font-display text-4xl sm:text-6xl leading-[1.05] text-charcoal max-w-4xl">
+          <h1 className="font-display text-[38px] sm:text-6xl leading-[1.05] text-charcoal max-w-4xl">
             Thoughtful engineering across<br />every layer of your business.
           </h1>
           <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
@@ -64,7 +64,7 @@ export default function ServicesPage() {
             >
               <div className="lg:col-span-5 flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-clay">PRACTICE {s.num}</span>
+                  <span className="font-mono text-xs text-clay-ink">PRACTICE {s.num}</span>
                   <div className="flex items-center gap-2">
                     <span className="px-2 py-0.5 border border-outline bg-ivory font-mono text-[10px] text-on-surface-variant">
                       {s.bestFor}

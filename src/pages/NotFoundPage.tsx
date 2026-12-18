@@ -5,7 +5,7 @@ export default function NotFoundPage() {
   return (
     <section className="bg-ivory py-24 px-5 text-center">
       <div className="max-w-md mx-auto flex flex-col items-center gap-4">
-        <span className="font-mono text-xs uppercase tracking-widest text-clay">404</span>
+        <span className="font-mono text-xs uppercase tracking-widest text-clay-ink">404</span>
         <h1 className="font-display text-4xl text-charcoal">Page Not Found</h1>
         <p className="text-sm text-on-surface-variant">
           The page you requested could not be found on lumerisit.com.au.
