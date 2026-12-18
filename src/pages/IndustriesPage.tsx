@@ -19,7 +19,7 @@ export default function IndustriesPage() {
 
   return (
     <>
-      <section className="bg-ivory border-b border-outline py-16 lg:py-24">
+      <section className="bg-ivory border-b border-outline py-14 sm:py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-5">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
             Sector Playbooks
@@ -33,39 +33,60 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <section className="bg-mist py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <section className="bg-mist py-14 sm:py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-6 border-t border-outline divide-y divide-outline">
             {INDUSTRIES.map((ind, idx) => {
               const active = selected.slug === ind.slug;
               return (
-                <button
-                  key={ind.slug}
-                  id={ind.slug}
-                  type="button"
-                  onClick={() => setSelected(ind)}
-                  className={`w-full text-left py-6 px-3 transition-colors cursor-pointer scroll-mt-24 flex items-start justify-between gap-4 ${
-                    active ? 'bg-ivory' : 'hover:bg-ivory/50'
-                  }`}
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="font-mono text-xs text-clay-ink pt-1.5">0{idx + 1}</span>
-                    <div>
-                      <h2 className={`font-display text-2xl sm:text-3xl ${active ? 'text-forest italic' : 'text-charcoal'}`}>
-                        {ind.name}
-                      </h2>
-                      <p className="text-sm text-on-surface-variant mt-1.5 leading-relaxed">
-                        {ind.summary}
-                      </p>
+                <div key={ind.slug} id={ind.slug} className="scroll-mt-24">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(ind)}
+                    aria-expanded={active}
+                    className={`w-full text-left py-5 sm:py-6 px-3 transition-colors cursor-pointer flex items-start justify-between gap-4 min-h-[56px] ${
+                      active ? 'bg-ivory' : 'hover:bg-ivory/50'
+                    }`}
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className="font-mono text-xs text-clay-ink pt-1.5">0{idx + 1}</span>
+                      <div>
+                        <h2 className={`font-display text-2xl sm:text-3xl ${active ? 'text-forest italic' : 'text-charcoal'}`}>
+                          {ind.name}
+                        </h2>
+                        <p className="text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                          {ind.summary}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <ArrowRight className={`w-4 h-4 shrink-0 mt-2 ${active ? 'text-clay' : 'text-on-surface-variant/50'}`} />
-                </button>
+                    <ArrowRight className={`w-4 h-4 shrink-0 mt-2 ${active ? 'text-clay' : 'text-on-surface-variant/50'}`} />
+                  </button>
+
+                  {active && (
+                    <div className="lg:hidden panel-fade bg-forest text-ivory p-6 flex flex-col gap-4 border-t border-sage/20">
+                      <p className="text-sm text-sage leading-relaxed">{ind.focus}</p>
+                      <div className="flex flex-col gap-2">
+                        {ind.outcomes.map((o) => (
+                          <p key={o} className="text-xs sm:text-sm text-ivory border-l-2 border-lime pl-3">
+                            {o}
+                          </p>
+                        ))}
+                      </div>
+                      <Link
+                        to={`/contact?industry=${encodeURIComponent(ind.name)}`}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-sm bg-lime text-charcoal text-sm font-semibold w-full sm:w-fit"
+                      >
+                        <span>Scope a {ind.name} Project</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>
 
-          <aside key={selected.slug} className="panel-fade lg:col-span-5 lg:col-start-8 bg-forest text-ivory lg:sticky lg:top-28 border border-sage/25">
+          <aside key={selected.slug} className="hidden lg:block panel-fade lg:col-span-5 lg:col-start-8 bg-forest text-ivory lg:sticky lg:top-28 border border-sage/25">
             <div className="aspect-[16/9] border-b border-sage/20">
               <EditorialArt variant={selected.art} />
             </div>

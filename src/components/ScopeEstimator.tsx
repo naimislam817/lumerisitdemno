@@ -62,8 +62,8 @@ export function ScopeEstimator() {
   )}&brief=${encodeURIComponent(composedBrief)}`;
 
   return (
-    <div className="bg-surface border border-outline p-6 sm:p-10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b border-outline items-end">
+    <div className="bg-surface border border-outline p-5 sm:p-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-6 sm:pb-8 border-b border-outline items-end">
         <div className="lg:col-span-7">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
             Interactive Project Planner
@@ -116,7 +116,7 @@ export function ScopeEstimator() {
                 id="plan-service"
                 value={serviceSlug}
                 onChange={(e) => setServiceSlug(e.target.value)}
-                className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
               >
                 {SERVICES.map((s) => (
                   <option key={s.slug} value={s.slug}>
@@ -134,7 +134,7 @@ export function ScopeEstimator() {
                 id="plan-industry"
                 value={industrySlug}
                 onChange={(e) => setIndustrySlug(e.target.value)}
-                className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
               >
                 {INDUSTRIES.map((ind) => (
                   <option key={ind.slug} value={ind.slug}>
@@ -157,7 +157,7 @@ export function ScopeEstimator() {
                     key={obj}
                     type="button"
                     onClick={() => toggleObjective(obj)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                    className={`px-3.5 py-2 min-h-[38px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                       active
                         ? 'bg-lime text-charcoal border-forest'
                         : 'bg-surface text-on-surface-variant border-outline hover:border-forest'
@@ -179,7 +179,7 @@ export function ScopeEstimator() {
                 id="plan-timeline"
                 value={timeline}
                 onChange={(e) => setTimeline(e.target.value)}
-                className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
               >
                 {TIMELINES.map((t) => (
                   <option key={t} value={t}>
@@ -197,7 +197,7 @@ export function ScopeEstimator() {
                 id="plan-channel"
                 value={channel}
                 onChange={(e) => setChannel(e.target.value as typeof channel)}
-                className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
               >
                 <option value="Direct (lumerisit.com.au)">Direct (lumerisit.com.au)</option>
                 <option value="Fiverr">Fiverr Milestone</option>
@@ -216,7 +216,7 @@ export function ScopeEstimator() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Existing systems, integrations (Xero, Shopify, POS), or branch requirements..."
-              className="w-full border border-outline bg-ivory/60 px-3 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+              className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
             />
           </div>
         </div>

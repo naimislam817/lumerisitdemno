@@ -76,7 +76,7 @@ export const AUDIENCE_PATHWAYS = [
     ],
     cta: 'Talk Through Your Setup',
     to: '/contact?audience=Business',
-    image: '/images/hero.jpg',
+    image: '/images/pathways/businesses.jpg',
     art: 'business' as ArtVariant,
   },
   {
@@ -92,7 +92,7 @@ export const AUDIENCE_PATHWAYS = [
     ],
     cta: 'Share What You’re Building',
     to: '/contact?audience=Founder',
-    image: '/images/global.jpg',
+    image: '/images/pathways/individuals-founders.jpg',
     art: 'founders' as ArtVariant,
   },
 ];

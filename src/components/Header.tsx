@@ -203,7 +203,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
               end={to === '/'}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `py-2.5 font-label text-sm font-semibold ${
+                `min-h-[44px] flex items-center py-2.5 font-label text-sm font-semibold ${
                   isActive ? 'text-forest border-l-2 border-clay pl-3' : 'text-on-surface-variant'
                 }`
               }
@@ -214,7 +214,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
           <Link
             to="/contact"
             onClick={() => setMobileOpen(false)}
-            className="inline-flex items-center justify-center px-5 py-3 rounded-sm bg-forest text-white font-label text-sm font-semibold mt-2"
+            className="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-sm bg-forest text-white font-label text-sm font-semibold mt-2"
           >
             Book a Discovery Call
           </Link>

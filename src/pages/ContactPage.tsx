@@ -175,7 +175,7 @@ export default function ContactPage() {
                     name="name"
                     required
                     placeholder="Alex Morgan"
-                    className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                    className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                   />
                 </div>
                 <div>
@@ -188,7 +188,7 @@ export default function ContactPage() {
                     type="email"
                     required
                     placeholder="alex@company.com.au"
-                    className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                    className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                   />
                 </div>
               </div>
@@ -202,7 +202,7 @@ export default function ContactPage() {
                     id="tier"
                     name="tier"
                     defaultValue={defaultTier}
-                    className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                    className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                   >
                     <option value="Focused Remote Task">Focused Remote Task</option>
                     <option value="End-to-End Build">End-to-End Build</option>
@@ -218,7 +218,7 @@ export default function ContactPage() {
                     id="channel"
                     name="channel"
                     defaultValue={defaultChannel}
-                    className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                    className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                   >
                     <option value="Direct (lumerisit.com.au)">Direct (lumerisit.com.au)</option>
                     <option value="Fiverr">Fiverr Milestone</option>
@@ -237,7 +237,7 @@ export default function ContactPage() {
                   defaultValue={
                     defaultIndustry ? `${defaultService} (${defaultIndustry})` : defaultService
                   }
-                  className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                  className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                 />
               </div>
 
@@ -252,7 +252,7 @@ export default function ContactPage() {
                   required
                   defaultValue={defaultBrief}
                   placeholder="Tell us about your goals, current systems, or what you'd like to build or fix..."
-                  className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                  className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                 />
               </div>
 
