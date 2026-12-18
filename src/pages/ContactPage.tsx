@@ -67,7 +67,7 @@ export default function ContactPage() {
             Share what you are building or improving—from a targeted remote fix to a boutique storefront, pharmacy portal, custom ERP, or office network. We review every brief personally.
           </p>
 
-          <div className="bg-surface border border-outline rounded-md p-5 flex flex-col gap-3 text-sm">
+          <div className="border-t border-outline pt-5 flex flex-col gap-3 text-sm">
             <div className="flex items-center gap-2 font-semibold text-charcoal">
               <Mail className="w-4 h-4 text-clay" />
               <a href={`mailto:${BRAND.email}`} className="hover:underline">
@@ -80,7 +80,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-surface border border-outline rounded-md p-6 sm:p-8 shadow-xs">
+        <div className="lg:col-span-7 bg-surface border border-outline p-6 sm:p-10">
           {actionData?.ok && actionData.summary ? (
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-3">

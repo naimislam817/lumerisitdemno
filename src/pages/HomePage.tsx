@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, ArrowUpRight, CheckCircle2, Plus } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { EditorialArt } from '../components/EditorialArt';
 import { ScopeEstimator } from '../components/ScopeEstimator';
@@ -28,290 +28,393 @@ const WHY_POINTS = [
     desc: 'Every website, custom ERP, or network integration starts with your commercial goals and daily workflows.',
   },
   {
-    title: 'Transparent Delivery & Governance',
-    desc: 'Written SOW milestones, clean source-code ownership, and long-term partnership after launch day.',
+    title: 'Documented Governance',
+    desc: 'Written SOW milestones, clean source-code ownership, and long-term accountability after launch day.',
   },
 ];
 
 export default function HomePage() {
-  const [activeStage, setActiveStage] = useState(0);
-  const stage = PROCESS_STAGES[activeStage];
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [activeIndustryIdx, setActiveIndustryIdx] = useState(0);
+  const [activeStageIdx, setActiveStageIdx] = useState(0);
+
+  const activeService = SERVICES[activeServiceIdx];
+  const activeIndustry = INDUSTRIES[activeIndustryIdx];
+  const activeStage = PROCESS_STAGES[activeStageIdx];
+  const leadProject = PROJECTS[1]; // CRM-to-Accounting Sync Pipeline (with authentic photo)
+  const secondaryProjects = [PROJECTS[2], PROJECTS[3]]; // Boutique + Pharmacy
 
   return (
     <>
-      {/* SECTION 2 — HERO */}
+      {/* HERO — Asymmetrical Editorial Composition */}
       <section className="bg-ivory border-b border-outline">
-        <div className="max-w-7xl mx-auto px-5 lg:px-10 py-14 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 flex flex-col gap-6">
-            <span className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-on-surface-variant">
-              <span className="w-2 h-2 rounded-full bg-clay" aria-hidden="true" />
-              Human-led. AI-powered. Built around your business.
-            </span>
+        <div className="max-w-7xl mx-auto px-5 lg:px-10 pt-12 pb-16 lg:pt-20 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <div className="lg:col-span-7 flex flex-col gap-7 lg:pr-8">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-on-surface-variant flex items-center gap-3">
+              <span className="w-6 h-[1px] bg-clay inline-block" aria-hidden="true" />
+              Human-led · AI-powered · Built around your business
+            </p>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[62px] leading-[1.06] tracking-tight text-charcoal">
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-[72px] leading-[1.02] tracking-tight text-charcoal">
               Technology with a<br />
-              human perspective.
+              <span className="italic text-forest">human</span> perspective.
             </h1>
 
             <p className="text-base sm:text-lg text-on-surface-variant max-w-xl leading-relaxed">
               We turn ambitious ideas into meaningful digital experiences, intelligent systems and technology that helps people and businesses move forward.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-wrap items-center gap-6 pt-1">
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-forest text-white font-label text-sm font-semibold hover:bg-forest-deep transition-colors"
+                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep transition-colors"
               >
                 <span>Explore Our Solutions</span>
                 <ArrowRight className="w-4 h-4 text-lime" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-surface text-charcoal border border-outline font-label text-sm font-semibold hover:border-forest hover:bg-mist transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-charcoal border-b border-charcoal pb-1 hover:text-forest hover:border-clay transition-colors"
               >
                 <span>Let&apos;s Talk</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="pt-4 border-t border-outline grid grid-cols-3 gap-4 max-w-lg">
+            <div className="pt-8 mt-2 border-t border-outline grid grid-cols-3 gap-6 max-w-lg">
               {[
-                ['Headquarters', 'Australia (.com.au)'],
+                ['Based in', 'Australia (.com.au)'],
                 ['Coverage', 'AEST / AWST & Global'],
-                ['Channels', 'Direct · Fiverr · Upwork'],
-              ].map(([label, val]) => (
-                <div key={label}>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant">{label}</p>
-                  <p className="text-xs sm:text-sm font-semibold text-charcoal mt-0.5">{val}</p>
+                ['Engagement', 'Direct · Fiverr · Upwork'],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">{k}</p>
+                  <p className="text-xs sm:text-sm font-semibold text-charcoal mt-1">{v}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="group relative bg-surface border border-outline rounded-md p-2.5 shadow-sm">
-              <div className="overflow-hidden rounded-sm aspect-[16/11] bg-mist">
+          <div className="lg:col-span-5">
+            <div className="group relative">
+              <div className="overflow-hidden aspect-[4/5] bg-mist border border-outline">
                 <img
                   src="/images/hero.jpg"
-                  alt="Lumeris IT consultants collaborating in a warm remote-first studio environment"
-                  className="w-full h-full object-cover editorial-image-drift"
+                  alt="Lumeris IT consultants collaborating in a sunlit remote-first studio"
+                  className="w-full h-full object-cover editorial-photo"
                   loading="eager"
                 />
               </div>
-              <div className="mt-2.5 px-3 py-2 bg-ivory rounded-sm flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] text-on-surface-variant">
-                  lumerisit.com.au · Remote-First Studio
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-mono text-[10px] font-semibold">
-                  Human-Led Engineering
-                </span>
+              <div className="hidden sm:block bg-ivory border border-outline p-5 max-w-[270px] -mt-14 -ml-6 relative z-10">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-clay">
+                  lumerisit.com.au
+                </p>
+                <p className="text-sm font-medium text-charcoal mt-1 leading-snug">
+                  Remote-first engineering studio partnering across Australia and worldwide.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3 — AUDIENCE PATHWAYS */}
+      {/* AUDIENCE PATHWAYS — Asymmetrical Architectural Diptych */}
       <Reveal>
-        <section className="bg-mist border-b border-outline py-16 lg:py-24">
-          <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-10">
-            <div className="max-w-2xl">
-              <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
-                Who We Partner With
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] leading-tight text-charcoal mt-2">
-                Two pathways, one standard of craft.
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {AUDIENCE_PATHWAYS.map((path) => (
-                <article
-                  key={path.id}
-                  className="group bg-surface border border-outline rounded-md overflow-hidden flex flex-col justify-between hover:border-forest transition-colors"
-                >
-                  <div>
-                    <div className="aspect-[16/9] overflow-hidden border-b border-outline bg-ivory">
-                      <img
-                        src={path.image}
-                        alt={`${path.title} digital solutions pathway`}
-                        className="w-full h-full object-cover editorial-image-drift"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="p-7 flex flex-col gap-3">
-                      <span className="font-mono text-[11px] uppercase tracking-widest text-clay font-medium">
-                        {path.eyebrow}
-                      </span>
-                      <h3 className="font-display text-2xl sm:text-3xl text-charcoal">{path.title}</h3>
-                      <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
-                        {path.description}
-                      </p>
-                      <ul className="flex flex-col gap-1.5 pt-2">
-                        {path.highlights.map((h) => (
-                          <li key={h} className="flex items-center gap-2 text-sm text-charcoal">
-                            <CheckCircle2 className="w-4 h-4 text-forest shrink-0" />
-                            <span>{h}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="px-7 pb-7 pt-2">
-                    <Link
-                      to={path.to}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep transition-colors"
-                    >
-                      <span>{path.cta}</span>
-                      <ArrowRight className="w-4 h-4 text-lime" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      </Reveal>
-
-      {/* SECTION 4 — SERVICES */}
-      <Reveal>
-        <section className="bg-ivory border-b border-outline py-16 lg:py-24">
-          <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-12">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="max-w-2xl">
-                <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
-                  Capabilities
+        <section className="bg-mist border-b border-outline py-20 lg:py-28">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-14 border-b border-outline items-end">
+              <div className="lg:col-span-7">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+                  Who We Partner With
                 </span>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] leading-tight text-charcoal mt-2">
-                  Six integrated practices built around real outcomes.
+                <h2 className="font-display text-4xl sm:text-5xl text-charcoal mt-2 leading-[1.08]">
+                  Two distinct pathways,<br />one standard of craft.
                 </h2>
               </div>
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:underline shrink-0"
-              >
-                <span>Explore All Services</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <p className="lg:col-span-5 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                Whether modernising an established company&apos;s systems or launching an independent founder&apos;s first product, we tailor scope and communication to how you work.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {SERVICES.map((s) => (
-                <Link
-                  key={s.slug}
-                  to={`/services#${s.slug}`}
-                  className="group bg-surface border border-outline rounded-md overflow-hidden flex flex-col justify-between hover:border-forest transition-all"
-                >
-                  <div>
-                    <div className="aspect-[16/9] border-b border-outline overflow-hidden">
-                      <EditorialArt variant={s.art} className="editorial-image-drift" />
-                    </div>
-                    <div className="p-6 flex flex-col gap-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-medium text-on-surface-variant">
-                          {s.num}
-                        </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-mist text-charcoal font-mono text-[10px] font-medium">
-                          {s.engagement}
-                        </span>
-                      </div>
-                      <h3 className="font-title text-lg font-bold text-charcoal group-hover:text-forest transition-colors">
-                        {s.title}
-                      </h3>
-                      <p className="text-sm text-on-surface-variant leading-relaxed">{s.short}</p>
-                    </div>
-                  </div>
-                  <div className="px-6 pb-6 pt-1 flex items-center gap-1.5 text-sm font-semibold text-forest">
-                    <span>Explore Practice</span>
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      </Reveal>
-
-      {/* SECTION 5 — FEATURED WORK */}
-      <Reveal>
-        <section className="bg-mist border-b border-outline py-16 lg:py-24">
-          <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="max-w-2xl">
-                <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
-                  Architectural Showcases
-                </span>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] leading-tight text-charcoal mt-2">
-                  Selected demonstration systems.
-                </h2>
-                <p className="text-sm sm:text-base text-on-surface-variant mt-2">
-                  Clearly labelled conceptual demonstrations illustrating our architecture, UX craft, and integration approach—never presented as fabricated client case studies.
-                </p>
-              </div>
-              <Link
-                to="/work"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:underline shrink-0"
-              >
-                <span>View All 6 Demonstrations</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {PROJECTS.slice(0, 3).map((proj) => (
-                <article
-                  key={proj.id}
-                  className="group bg-surface border border-outline rounded-md overflow-hidden flex flex-col justify-between hover:border-forest transition-colors"
-                >
-                  <div>
-                    <div className="aspect-[16/10] border-b border-outline overflow-hidden bg-ivory">
-                      {proj.image ? (
-                        <img
-                          src={proj.image}
-                          alt={proj.title}
-                          className="w-full h-full object-cover editorial-image-drift"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <EditorialArt variant={proj.art} className="editorial-image-drift" />
-                      )}
-                    </div>
-                    <div className="p-6 flex flex-col gap-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">
-                          {proj.category}
-                        </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-mono text-[10px] font-semibold">
-                          {proj.status}
-                        </span>
-                      </div>
-                      <h3 className="font-title text-lg font-bold text-charcoal">{proj.title}</h3>
-                      <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                        <strong className="text-charcoal font-semibold">Challenge:</strong> {proj.challenge}
-                      </p>
-                      <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                        <strong className="text-charcoal font-semibold">Proposed Solution:</strong> {proj.solution}
-                      </p>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {proj.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2 py-0.5 rounded-sm bg-ivory border border-outline font-mono text-[10px] text-on-surface-variant"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="px-6 pb-6 pt-2">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-14 items-start">
+              {/* Pathway 1: Businesses */}
+              <article className="group lg:col-span-6 flex flex-col gap-6">
+                <div className="overflow-hidden aspect-[16/10] bg-ivory border border-outline">
+                  <img
+                    src={AUDIENCE_PATHWAYS[0].image}
+                    alt="Businesses digital transformation pathway"
+                    className="w-full h-full object-cover editorial-photo"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex flex-col gap-3">
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-clay">
+                    01 · {AUDIENCE_PATHWAYS[0].eyebrow}
+                  </span>
+                  <h3 className="font-display text-3xl sm:text-4xl text-charcoal">
+                    {AUDIENCE_PATHWAYS[0].title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                    {AUDIENCE_PATHWAYS[0].description}
+                  </p>
+                  <ul className="border-t border-outline mt-2 divide-y divide-outline">
+                    {AUDIENCE_PATHWAYS[0].highlights.map((h) => (
+                      <li key={h} className="py-2.5 text-sm text-charcoal font-medium">
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="pt-2">
                     <Link
-                      to={`/work?project=${proj.id}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:underline"
+                      to={AUDIENCE_PATHWAYS[0].to}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-forest border-b border-forest pb-1 hover:text-clay hover:border-clay transition-colors"
                     >
-                      <span>Inspect Demonstration</span>
+                      <span>{AUDIENCE_PATHWAYS[0].cta}</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
+                </div>
+              </article>
+
+              {/* Pathway 2: Individuals & Founders (Offset downward for editorial asymmetry) */}
+              <article className="group lg:col-span-5 lg:col-start-8 lg:mt-20 flex flex-col gap-6">
+                <div className="overflow-hidden aspect-[4/3] bg-ivory border border-outline">
+                  <img
+                    src={AUDIENCE_PATHWAYS[1].image}
+                    alt="Individuals and startup founders pathway"
+                    className="w-full h-full object-cover editorial-photo"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex flex-col gap-3">
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-clay">
+                    02 · {AUDIENCE_PATHWAYS[1].eyebrow}
+                  </span>
+                  <h3 className="font-display text-3xl sm:text-4xl text-charcoal">
+                    {AUDIENCE_PATHWAYS[1].title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                    {AUDIENCE_PATHWAYS[1].description}
+                  </p>
+                  <ul className="border-t border-outline mt-2 divide-y divide-outline">
+                    {AUDIENCE_PATHWAYS[1].highlights.map((h) => (
+                      <li key={h} className="py-2.5 text-sm text-charcoal font-medium">
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="pt-2">
+                    <Link
+                      to={AUDIENCE_PATHWAYS[1].to}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-forest border-b border-forest pb-1 hover:text-clay hover:border-clay transition-colors"
+                    >
+                      <span>{AUDIENCE_PATHWAYS[1].cta}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* SERVICES — Interactive Editorial Split Index (Zero card boxes) */}
+      <Reveal>
+        <section className="bg-ivory border-b border-outline py-20 lg:py-28">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+            {/* Sticky Left Manifesto + Active Practice Dossier */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-6">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+                  Capabilities
+                </span>
+                <h2 className="font-display text-4xl sm:text-5xl text-charcoal mt-2 leading-[1.06]">
+                  Six practices.<br />Built to integrate.
+                </h2>
+              </div>
+
+              <div className="border-t border-outline pt-6 flex flex-col gap-4">
+                <div className="aspect-[16/9] border border-outline overflow-hidden">
+                  <EditorialArt variant={activeService.art} />
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-clay">PRACTICE {activeService.num}</span>
+                  <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-medium">
+                    {activeService.engagement}
+                  </span>
+                </div>
+                <p className="text-sm text-on-surface-variant leading-relaxed">
+                  {activeService.description}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {activeService.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-[11px] px-2 py-0.5 bg-mist text-charcoal"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-forest pt-1 hover:underline w-fit"
+                >
+                  <span>View Full Services &amp; Deliverables</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Hairline-Ruled Interactive Index */}
+            <div className="lg:col-span-7 border-t border-outline divide-y divide-outline">
+              {SERVICES.map((s, idx) => {
+                const isActive = idx === activeServiceIdx;
+                return (
+                  <Link
+                    key={s.slug}
+                    to={`/services#${s.slug}`}
+                    onMouseEnter={() => setActiveServiceIdx(idx)}
+                    onFocus={() => setActiveServiceIdx(idx)}
+                    className={`group py-7 px-2 sm:px-4 flex items-start justify-between gap-6 transition-colors ${
+                      isActive ? 'bg-mist/60' : 'hover:bg-mist/35'
+                    }`}
+                  >
+                    <div className="flex items-start gap-5 sm:gap-7">
+                      <span
+                        className={`font-mono text-xs pt-2 transition-colors ${
+                          isActive ? 'text-clay font-semibold' : 'text-on-surface-variant'
+                        }`}
+                      >
+                        {s.num}
+                      </span>
+                      <div>
+                        <h3 className="font-display text-2xl sm:text-3xl text-charcoal group-hover:text-forest transition-colors">
+                          {s.title}
+                        </h3>
+                        <p className="text-sm text-on-surface-variant mt-2 max-w-lg leading-relaxed">
+                          {s.short}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-5 h-5 text-on-surface-variant group-hover:text-forest shrink-0 mt-2 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* FEATURED WORK — Editorial Magazine Spread */}
+      <Reveal>
+        <section className="bg-mist border-b border-outline py-20 lg:py-28">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 border-b border-outline">
+              <div className="lg:col-span-8">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+                  Architectural Showcases
+                </span>
+                <h2 className="font-display text-4xl sm:text-5xl text-charcoal mt-2 leading-[1.08]">
+                  Demonstration systems,<br />documented honestly.
+                </h2>
+              </div>
+              <div className="lg:col-span-4 flex flex-col gap-3 lg:items-end">
+                <p className="text-sm text-on-surface-variant lg:text-right">
+                  Conceptual demonstrations illustrating our design and engineering standards—clearly distinguished from completed client work.
+                </p>
+                <Link
+                  to="/work"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-forest border-b border-forest pb-0.5 hover:text-clay hover:border-clay"
+                >
+                  <span>Explore All 6 Demonstrations</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Lead Full-Width Spread */}
+            <article className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 overflow-hidden aspect-[16/10] bg-ivory border border-outline">
+                <img
+                  src={leadProject.image}
+                  alt={leadProject.title}
+                  className="w-full h-full object-cover editorial-photo"
+                  loading="lazy"
+                />
+              </div>
+              <div className="lg:col-span-5 flex flex-col gap-4">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">
+                    {leadProject.category}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-mono text-[10px] font-semibold">
+                    {leadProject.status}
+                  </span>
+                </div>
+                <h3 className="font-display text-3xl sm:text-4xl text-charcoal leading-tight">
+                  {leadProject.title}
+                </h3>
+                <div className="border-t border-outline pt-4 flex flex-col gap-3 text-sm text-on-surface-variant">
+                  <p>
+                    <strong className="text-charcoal font-semibold">Challenge:</strong> {leadProject.challenge}
+                  </p>
+                  <p>
+                    <strong className="text-charcoal font-semibold">Proposed Solution:</strong> {leadProject.solution}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {leadProject.stack.map((tech) => (
+                    <span key={tech} className="font-mono text-[11px] px-2.5 py-1 bg-ivory border border-outline text-charcoal">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <div className="pt-2">
+                  <Link
+                    to={`/work?project=${leadProject.id}`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:underline"
+                  >
+                    <span>Inspect Architecture Blueprint</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </article>
+
+            {/* Offset 2-Column Editorial Pairing */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-10 border-t border-outline items-start">
+              {secondaryProjects.map((proj, idx) => (
+                <article
+                  key={proj.id}
+                  className={`group flex flex-col gap-5 ${
+                    idx === 0 ? 'lg:col-span-6' : 'lg:col-span-5 lg:col-start-8 lg:mt-12'
+                  }`}
+                >
+                  <div className="overflow-hidden aspect-[16/10] border border-outline bg-ivory">
+                    <EditorialArt variant={proj.art} className="editorial-photo" />
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">
+                      {proj.category}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-mono text-[10px] font-semibold">
+                      {proj.status}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-2xl sm:text-3xl text-charcoal">{proj.title}</h3>
+                  <p className="text-sm text-on-surface-variant leading-relaxed">
+                    <strong className="text-charcoal font-semibold">Challenge:</strong> {proj.challenge}{' '}
+                    <strong className="text-charcoal font-semibold">Solution:</strong> {proj.solution}
+                  </p>
+                  <Link
+                    to={`/work?project=${proj.id}`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:underline w-fit"
+                  >
+                    <span>Inspect Blueprint</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </article>
               ))}
             </div>
@@ -319,119 +422,76 @@ export default function HomePage() {
         </section>
       </Reveal>
 
-      {/* SECTION 6 — INDUSTRIES */}
+      {/* INDUSTRIES — Interactive Typographic Ledger */}
       <Reveal>
-        <section className="bg-ivory border-b border-outline py-16 lg:py-24">
-          <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="max-w-2xl">
-                <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
+        <section className="bg-ivory border-b border-outline py-20 lg:py-28">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-6 flex flex-col gap-8">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
                   Industries
                 </span>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] leading-tight text-charcoal mt-2">
-                  Digital foundations shaped for your sector.
+                <h2 className="font-display text-4xl sm:text-5xl text-charcoal mt-2 leading-[1.08]">
+                  Shaped for your sector.
                 </h2>
               </div>
-              <Link
-                to="/industries"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:underline shrink-0"
-              >
-                <span>Explore Industry Playbooks</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {INDUSTRIES.map((ind) => (
-                <Link
-                  key={ind.slug}
-                  to={`/industries#${ind.slug}`}
-                  className="group bg-surface border border-outline rounded-md p-5 flex flex-col justify-between gap-4 hover:border-forest hover:bg-mist/40 transition-all"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-clay">
-                      Sector
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-on-surface-variant group-hover:text-forest" />
-                  </div>
-                  <div>
-                    <h3 className="font-title text-lg font-bold text-charcoal">{ind.name}</h3>
-                    <p className="text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed">
-                      {ind.summary}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      </Reveal>
-
-      {/* SECTION 7 — HOW WE WORK */}
-      <Reveal>
-        <section className="bg-mist border-b border-outline py-16 lg:py-24">
-          <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
-                  Delivery Process
-                </span>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] leading-tight text-charcoal mt-2">
-                  Five clear stages from discovery to support.
-                </h2>
-              </div>
-              <Link
-                to="/about#process"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:underline shrink-0"
-              >
-                <span>See Full Framework</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-              {PROCESS_STAGES.map((st, idx) => {
-                const active = activeStage === idx;
-                return (
-                  <button
-                    key={st.num}
-                    type="button"
-                    onClick={() => setActiveStage(idx)}
-                    className={`text-left rounded-md p-5 border transition-all cursor-pointer ${
-                      active
-                        ? 'bg-forest text-white border-forest shadow-sm'
-                        : 'bg-surface text-charcoal border-outline hover:border-forest'
-                    }`}
-                  >
-                    <span
-                      className={`font-mono text-[11px] uppercase tracking-widest ${
-                        active ? 'text-lime' : 'text-on-surface-variant'
+              <div className="border-t border-outline divide-y divide-outline">
+                {INDUSTRIES.map((ind, idx) => {
+                  const active = idx === activeIndustryIdx;
+                  return (
+                    <button
+                      key={ind.slug}
+                      type="button"
+                      onClick={() => setActiveIndustryIdx(idx)}
+                      onMouseEnter={() => setActiveIndustryIdx(idx)}
+                      className={`w-full py-4 px-2 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer ${
+                        active ? 'text-forest' : 'text-on-surface-variant hover:text-charcoal'
                       }`}
                     >
-                      Stage {st.num}
-                    </span>
-                    <h3 className="font-title text-lg font-bold mt-1">{st.title}</h3>
-                  </button>
-                );
-              })}
+                      <div className="flex items-baseline gap-4">
+                        <span className="font-mono text-xs text-clay">0{idx + 1}</span>
+                        <span className={`font-display text-2xl sm:text-3xl ${active ? 'italic text-forest' : ''}`}>
+                          {ind.name}
+                        </span>
+                      </div>
+                      <ArrowRight
+                        className={`w-4 h-4 shrink-0 transition-transform ${
+                          active ? 'translate-x-1 text-clay' : 'opacity-40'
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="bg-surface border border-outline rounded-md p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-7">
-                <span className="font-mono text-xs uppercase tracking-wider text-clay">
-                  Stage {stage.num} — {stage.title}
-                </span>
-                <p className="text-base sm:text-lg text-charcoal mt-1.5 leading-relaxed">{stage.summary}</p>
-                <p className="text-sm text-on-surface-variant mt-2">
-                  <strong className="text-charcoal">Client experience:</strong> {stage.experience}
-                </p>
+            <div className="lg:col-span-5 lg:col-start-8 lg:sticky lg:top-28 flex flex-col gap-6 pt-2">
+              <div className="aspect-[16/10] border border-outline overflow-hidden">
+                <EditorialArt variant={activeIndustry.art} />
               </div>
-              <div className="lg:col-span-5 flex lg:justify-end">
-                <div className="px-4 py-3 rounded-sm bg-mist border border-outline">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant">
-                    Stage Deliverable
-                  </p>
-                  <p className="text-sm font-semibold text-forest mt-0.5">{stage.deliverable}</p>
+              <div className="flex flex-col gap-3">
+                <span className="font-mono text-xs uppercase tracking-widest text-clay">
+                  Sector Brief · {activeIndustry.name}
+                </span>
+                <p className="text-base sm:text-lg text-charcoal leading-relaxed">
+                  {activeIndustry.focus}
+                </p>
+                <ul className="border-t border-outline divide-y divide-outline mt-1">
+                  {activeIndustry.outcomes.map((o) => (
+                    <li key={o} className="py-2.5 text-sm text-on-surface-variant">
+                      {o}
+                    </li>
+                  ))}
+                </ul>
+                <div className="pt-2">
+                  <Link
+                    to={`/industries#${activeIndustry.slug}`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-forest border-b border-forest pb-0.5 hover:text-clay hover:border-clay"
+                  >
+                    <span>Explore {activeIndustry.name} Playbook</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
               </div>
             </div>
@@ -439,63 +499,151 @@ export default function HomePage() {
         </section>
       </Reveal>
 
-      {/* SECTION 8 — WHY LUMERIS */}
+      {/* HOW WE WORK — Architectural Hairline Timeline */}
       <Reveal>
-        <section className="bg-forest text-ivory py-16 lg:py-24">
-          <div className="max-w-7xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 flex flex-col gap-5">
-              <span className="font-mono text-xs uppercase tracking-widest text-clay">
-                Why Lumeris IT
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] leading-tight text-ivory">
-                Modern execution with senior human accountability.
-              </h2>
-              <p className="text-sm sm:text-base text-sage leading-relaxed">
-                Operating remote-first from Australia across AEST/AWST and international time zones, we pair thoughtful engineering architecture with clear communication—via lumerisit.com.au, Fiverr, or Upwork.
+        <section className="bg-mist border-b border-outline py-20 lg:py-28">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+              <div className="lg:col-span-7">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+                  How We Work
+                </span>
+                <h2 className="font-display text-4xl sm:text-5xl text-charcoal mt-2 leading-[1.08]">
+                  Five deliberate stages.
+                </h2>
+              </div>
+              <p className="lg:col-span-5 text-sm sm:text-base text-on-surface-variant">
+                Select any stage along the timeline to inspect deliverables and how we collaborate.
               </p>
+            </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                {WHY_POINTS.map((item) => (
-                  <div key={item.title} className="bg-forest-card border border-sage/20 rounded-md p-5">
-                    <h3 className="font-title text-base font-bold text-white">{item.title}</h3>
-                    <p className="text-xs sm:text-sm text-sage mt-1.5 leading-relaxed">{item.desc}</p>
+            {/* Continuous Horizontal Track */}
+            <div className="relative">
+              <div className="hidden md:block absolute top-5 inset-x-0 h-[1px] bg-outline" aria-hidden="true" />
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-6 relative">
+                {PROCESS_STAGES.map((st, idx) => {
+                  const active = idx === activeStageIdx;
+                  return (
+                    <button
+                      key={st.num}
+                      type="button"
+                      onClick={() => setActiveStageIdx(idx)}
+                      className="text-left flex flex-col gap-3 group cursor-pointer"
+                    >
+                      <span
+                        className={`w-10 h-10 rounded-full flex items-center justify-center font-mono text-xs font-semibold border transition-colors ${
+                          active
+                            ? 'bg-forest text-white border-forest'
+                            : 'bg-ivory text-charcoal border-outline group-hover:border-forest'
+                        }`}
+                      >
+                        {st.num}
+                      </span>
+                      <span
+                        className={`font-display text-2xl transition-colors ${
+                          active ? 'text-forest' : 'text-on-surface-variant group-hover:text-charcoal'
+                        }`}
+                      >
+                        {st.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="border-t border-outline pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-7">
+                <span className="font-mono text-xs uppercase tracking-widest text-clay">
+                  Stage {activeStage.num} — {activeStage.title}
+                </span>
+                <p className="font-display text-2xl sm:text-3xl text-charcoal mt-2 leading-snug">
+                  {activeStage.summary}
+                </p>
+              </div>
+              <div className="lg:col-span-5 flex flex-col gap-4 border-l border-outline pl-6">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">
+                    Stage Deliverable
+                  </p>
+                  <p className="text-sm font-semibold text-forest mt-1">{activeStage.deliverable}</p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">
+                    Client Experience
+                  </p>
+                  <p className="text-sm text-on-surface-variant mt-1">{activeStage.experience}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* WHY LUMERIS — Full-Bleed Forest Botanical Spread */}
+      <Reveal>
+        <section className="bg-forest text-ivory py-20 lg:py-28">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-14">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-10 border-b border-sage/25">
+              <div className="lg:col-span-7">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+                  Why Lumeris IT
+                </span>
+                <h2 className="font-display text-4xl sm:text-5xl text-ivory mt-2 leading-[1.06]">
+                  Built for clarity,<br />accountable after launch.
+                </h2>
+              </div>
+              <p className="lg:col-span-5 text-sm sm:text-base text-sage leading-relaxed">
+                Operating remote-first from Australia across AEST/AWST and global time zones, whether engaged directly via lumerisit.com.au or through Fiverr and Upwork.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+              <div className="lg:col-span-5 overflow-hidden aspect-[4/5] border border-sage/25">
+                <img
+                  src="/images/global.jpg"
+                  alt="Remote technology engineering collaboration across Australian and international time zones"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="lg:col-span-7 divide-y divide-sage/25 border-t border-sage/25">
+                {WHY_POINTS.map((item, idx) => (
+                  <div key={item.title} className="py-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+                    <span className="sm:col-span-2 font-mono text-xs text-lime">0{idx + 1}</span>
+                    <div className="sm:col-span-10">
+                      <h3 className="font-display text-2xl text-white">{item.title}</h3>
+                      <p className="text-sm text-sage mt-2 leading-relaxed">{item.desc}</p>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
-
-            <div className="lg:col-span-6">
-              <div className="bg-forest-card border border-sage/25 rounded-md p-2.5">
-                <div className="overflow-hidden rounded-sm aspect-[4/3]">
-                  <img
-                    src="/images/global.jpg"
-                    alt="Australian and international remote collaboration across digital workspaces"
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </div>
           </div>
         </section>
       </Reveal>
 
-      {/* SECTION 9 — TRUST & WORKING PRINCIPLES */}
+      {/* TRUST & WORKING PRINCIPLES — Open Editorial Columns (No boxes) */}
       <Reveal>
-        <section className="bg-ivory border-b border-outline py-16 lg:py-24">
+        <section className="bg-ivory border-b border-outline py-20 lg:py-24">
           <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-10">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
-                Trust &amp; Governance
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+                Trust &amp; Working Principles
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl leading-tight text-charcoal mt-2">
-                Working principles built on clarity, not hype.
+              <h2 className="font-display text-3xl sm:text-4xl text-charcoal mt-2">
+                Principles over hype.
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-outline">
               {WORKING_PRINCIPLES.map((p, idx) => (
-                <div key={p.title} className="bg-surface border border-outline rounded-md p-6 flex flex-col gap-3">
+                <div
+                  key={p.title}
+                  className={`py-8 sm:pr-6 flex flex-col gap-3 ${
+                    idx > 0 ? 'lg:border-l lg:border-outline lg:pl-6' : ''
+                  }`}
+                >
                   <span className="font-mono text-xs text-clay">0{idx + 1}</span>
                   <h3 className="font-title text-base font-bold text-charcoal">{p.title}</h3>
                   <p className="text-sm text-on-surface-variant leading-relaxed">{p.desc}</p>
@@ -508,7 +656,7 @@ export default function HomePage() {
 
       {/* INTERACTIVE PROJECT PLANNER */}
       <Reveal>
-        <section className="bg-mist border-b border-outline py-16 lg:py-24">
+        <section className="bg-mist border-b border-outline py-20 lg:py-24">
           <div className="max-w-7xl mx-auto px-5 lg:px-10">
             <ScopeEstimator />
           </div>
@@ -517,11 +665,11 @@ export default function HomePage() {
 
       {/* FAQ */}
       <Reveal>
-        <section className="bg-ivory border-b border-outline py-16 lg:py-20">
+        <section className="bg-ivory border-b border-outline py-20">
           <div className="max-w-4xl mx-auto px-5 lg:px-10 flex flex-col gap-8">
             <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
-                Common Questions
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+                Questions &amp; Answers
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-charcoal mt-2">
                 Frequently Asked Questions
@@ -529,10 +677,10 @@ export default function HomePage() {
             </div>
             <div className="border-t border-outline">
               {FAQS.map((item, idx) => (
-                <details key={item.q} className="group border-b border-outline py-5" open={idx === 0}>
+                <details key={item.q} className="group border-b border-outline py-6" open={idx === 0}>
                   <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-base sm:text-lg font-semibold text-charcoal">
                     <span>{item.q}</span>
-                    <Plus className="w-5 h-5 text-on-surface-variant shrink-0 transition-transform group-open:rotate-45" />
+                    <Plus className="w-4 h-4 text-on-surface-variant shrink-0 transition-transform group-open:rotate-45" />
                   </summary>
                   <p className="pt-3 pr-8 text-sm sm:text-base text-on-surface-variant leading-relaxed">
                     {item.a}
@@ -544,13 +692,13 @@ export default function HomePage() {
         </section>
       </Reveal>
 
-      {/* SECTION 10 — FINAL CTA */}
-      <section className="bg-mist py-16 lg:py-24">
-        <div className="max-w-3xl mx-auto px-5 text-center flex flex-col items-center gap-5">
-          <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
-            Next Step
+      {/* FINAL CTA */}
+      <section className="bg-mist py-24 lg:py-32">
+        <div className="max-w-4xl mx-auto px-5 text-center flex flex-col items-center gap-6">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
+            Start a Project
           </span>
-          <h2 className="font-display text-4xl sm:text-5xl leading-tight text-charcoal">
+          <h2 className="font-display text-4xl sm:text-6xl leading-[1.06] text-charcoal">
             Let&apos;s make something meaningful.
           </h2>
           <p className="text-base sm:text-lg text-on-surface-variant max-w-xl leading-relaxed">
@@ -558,7 +706,7 @@ export default function HomePage() {
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-7 py-4 rounded-sm bg-forest text-white font-label text-sm font-semibold hover:bg-forest-deep transition-colors mt-1"
+            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep transition-colors mt-2"
           >
             <span>Start a Conversation</span>
             <ArrowRight className="w-4 h-4 text-lime" />

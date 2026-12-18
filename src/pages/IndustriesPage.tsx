@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { INDUSTRIES } from '../data/agency';
 import { EditorialArt } from '../components/EditorialArt';
 
@@ -9,24 +9,24 @@ export default function IndustriesPage() {
 
   return (
     <>
-      <section className="bg-ivory border-b border-outline py-14 lg:py-20">
-        <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-4">
-          <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
+      <section className="bg-ivory border-b border-outline py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-5">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
             Sector Playbooks
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] text-charcoal max-w-3xl">
-            Digital infrastructure tailored to how your industry actually works.
+          <h1 className="font-display text-4xl sm:text-6xl leading-[1.06] text-charcoal max-w-4xl">
+            Digital infrastructure tailored to<br />how your industry works.
           </h1>
           <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
-            Whether you run an independent boutique, a community pharmacy, an international e-commerce storefront, or a multi-site warehouse, we design systems around your operational reality.
+            Whether you run an independent boutique, a community pharmacy, an international e-commerce storefront, or a multi-site warehouse, we design systems around your daily reality.
           </p>
         </div>
       </section>
 
-      <section className="bg-mist py-14 lg:py-20">
-        <div className="max-w-7xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {INDUSTRIES.map((ind) => {
+      <section className="bg-mist py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-6 border-t border-outline divide-y divide-outline">
+            {INDUSTRIES.map((ind, idx) => {
               const active = selected.slug === ind.slug;
               return (
                 <button
@@ -34,33 +34,32 @@ export default function IndustriesPage() {
                   id={ind.slug}
                   type="button"
                   onClick={() => setSelected(ind)}
-                  className={`text-left p-5 rounded-md border transition-all cursor-pointer scroll-mt-24 ${
-                    active
-                      ? 'bg-forest text-white border-forest shadow-sm'
-                      : 'bg-surface text-charcoal border-outline hover:border-forest'
+                  className={`w-full text-left py-6 px-3 transition-colors cursor-pointer scroll-mt-24 flex items-start justify-between gap-4 ${
+                    active ? 'bg-ivory' : 'hover:bg-ivory/50'
                   }`}
                 >
-                  <span
-                    className={`font-mono text-[10px] uppercase tracking-widest ${
-                      active ? 'text-lime' : 'text-clay'
-                    }`}
-                  >
-                    Sector
-                  </span>
-                  <h2 className="font-title text-lg font-bold mt-1">{ind.name}</h2>
-                  <p className={`text-xs sm:text-sm mt-1.5 leading-relaxed ${active ? 'text-sage' : 'text-on-surface-variant'}`}>
-                    {ind.summary}
-                  </p>
+                  <div className="flex items-start gap-4">
+                    <span className="font-mono text-xs text-clay pt-1.5">0{idx + 1}</span>
+                    <div>
+                      <h2 className={`font-display text-2xl sm:text-3xl ${active ? 'text-forest italic' : 'text-charcoal'}`}>
+                        {ind.name}
+                      </h2>
+                      <p className="text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                        {ind.summary}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight className={`w-4 h-4 shrink-0 mt-2 ${active ? 'text-clay' : 'text-on-surface-variant/50'}`} />
                 </button>
               );
             })}
           </div>
 
-          <aside className="lg:col-span-5 bg-forest text-ivory rounded-md overflow-hidden lg:sticky lg:top-28 border border-sage/25">
+          <aside className="lg:col-span-5 lg:col-start-8 bg-forest text-ivory lg:sticky lg:top-28 border border-sage/25">
             <div className="aspect-[16/9] border-b border-sage/20">
               <EditorialArt variant={selected.art} />
             </div>
-            <div className="p-7 flex flex-col gap-5">
+            <div className="p-8 flex flex-col gap-5">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-widest text-lime">
                   Active Sector Focus
@@ -68,20 +67,19 @@ export default function IndustriesPage() {
                 <h3 className="font-display text-3xl text-ivory mt-1">{selected.name}</h3>
                 <p className="text-sm text-sage mt-2 leading-relaxed">{selected.focus}</p>
               </div>
-              <div className="border-t border-sage/20 pt-4 flex flex-col gap-2.5">
+              <div className="border-t border-sage/25 pt-4 flex flex-col gap-2.5">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-sage">
                   Typical Scope Areas
                 </p>
                 {selected.outcomes.map((o) => (
-                  <div key={o} className="flex items-start gap-2.5 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-lime shrink-0 mt-0.5" />
-                    <span>{o}</span>
-                  </div>
+                  <p key={o} className="text-sm text-ivory border-l-2 border-lime pl-3">
+                    {o}
+                  </p>
                 ))}
               </div>
               <Link
                 to={`/contact?industry=${encodeURIComponent(selected.name)}`}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-lime text-charcoal text-sm font-semibold hover:brightness-95 transition mt-1"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-lime text-charcoal text-sm font-semibold hover:brightness-95 transition mt-2"
               >
                 <span>Scope a {selected.name} Project</span>
                 <ArrowRight className="w-4 h-4" />

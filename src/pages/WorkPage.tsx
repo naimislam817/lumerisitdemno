@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { ArrowRight, CheckCircle2, X } from 'lucide-react';
+import { ArrowRight, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/agency';
 import { EditorialArt } from '../components/EditorialArt';
 
@@ -34,27 +34,27 @@ export default function WorkPage() {
 
   return (
     <>
-      <section className="bg-ivory border-b border-outline py-14 lg:py-20">
+      <section className="bg-ivory border-b border-outline py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-5">
-          <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay">
             Demonstration Portfolio
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] text-charcoal max-w-3xl">
-            Architectural showcases across web, ERP, and networks.
+          <h1 className="font-display text-4xl sm:text-6xl leading-[1.06] text-charcoal max-w-4xl">
+            Architectural showcases across<br />web, ERP, and networks.
           </h1>
           <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
-            Each showcase below is explicitly labelled as a <strong className="text-charcoal">Demonstration Project</strong> illustrating our architecture, interface craft, and integration design—distinct from verified client engagements.
+            Every entry below is explicitly marked as a <strong className="text-charcoal">Demonstration Project</strong> illustrating our architecture and UX craft—distinct from completed client engagements.
           </p>
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="flex flex-wrap gap-2 pt-2">
             {CATEGORIES.map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => setCategory(c)}
-                className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
                   category === c
                     ? 'bg-forest text-white border-forest'
-                    : 'bg-surface text-on-surface-variant border-outline hover:border-forest'
+                    : 'bg-ivory text-on-surface-variant border-outline hover:border-forest'
                 }`}
               >
                 {c}
@@ -64,53 +64,74 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="bg-mist py-14 lg:py-20">
-        <div className="max-w-7xl mx-auto px-5 lg:px-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((proj) => (
+      <section className="bg-mist py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-5 lg:px-10 divide-y divide-outline border-y border-outline">
+          {filtered.map((proj, idx) => (
             <article
               key={proj.id}
-              className="group bg-surface border border-outline rounded-md overflow-hidden flex flex-col justify-between hover:border-forest transition-colors"
+              className="group py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
             >
-              <div>
-                <div className="border-b border-outline aspect-[16/10] bg-ivory overflow-hidden">
-                  {proj.image ? (
-                    <img
-                      src={proj.image}
-                      alt={proj.title}
-                      className="w-full h-full object-cover editorial-image-drift"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <EditorialArt variant={proj.art} className="editorial-image-drift" />
-                  )}
+              <div
+                className={`border border-outline overflow-hidden aspect-[16/10] bg-ivory ${
+                  idx % 2 === 0 ? 'lg:col-span-6' : 'lg:col-span-6 lg:order-2'
+                }`}
+              >
+                {proj.image ? (
+                  <img
+                    src={proj.image}
+                    alt={proj.title}
+                    className="w-full h-full object-cover editorial-photo"
+                    loading="lazy"
+                  />
+                ) : (
+                  <EditorialArt variant={proj.art} className="editorial-photo" />
+                )}
+              </div>
+
+              <div
+                className={`flex flex-col gap-4 ${
+                  idx % 2 === 0 ? 'lg:col-span-6' : 'lg:col-span-6 lg:order-1'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">
+                    {proj.category}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-mono text-[10px] font-semibold">
+                    {proj.status}
+                  </span>
                 </div>
-                <div className="p-6 flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">
-                      {proj.category}
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-mono text-[10px] font-semibold">
-                      {proj.status}
-                    </span>
-                  </div>
-                  <h2 className="font-title text-lg font-bold text-charcoal">{proj.title}</h2>
-                  <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                <h2 className="font-display text-3xl sm:text-4xl text-charcoal leading-tight">
+                  {proj.title}
+                </h2>
+                <div className="border-t border-outline pt-4 flex flex-col gap-2.5 text-sm text-on-surface-variant">
+                  <p>
                     <strong className="text-charcoal font-semibold">Challenge:</strong> {proj.challenge}
                   </p>
-                  <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                    <strong className="text-charcoal font-semibold">Solution:</strong> {proj.solution}
+                  <p>
+                    <strong className="text-charcoal font-semibold">Proposed Solution:</strong> {proj.solution}
                   </p>
                 </div>
-              </div>
-              <div className="px-6 pb-6 pt-2 flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={() => openProject(proj)}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:underline cursor-pointer"
-                >
-                  <span>Inspect Blueprint</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {proj.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-0.5 bg-ivory border border-outline font-mono text-[11px] text-charcoal"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => openProject(proj)}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-forest border-b border-forest pb-0.5 hover:text-clay hover:border-clay cursor-pointer"
+                  >
+                    <span>Inspect Architecture Blueprint</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </article>
           ))}
@@ -126,7 +147,7 @@ export default function WorkPage() {
           aria-label={activeProject.title}
         >
           <div
-            className="w-full max-w-xl bg-surface border border-outline rounded-md shadow-2xl overflow-hidden"
+            className="w-full max-w-xl bg-surface border border-outline shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="aspect-[16/7] border-b border-outline bg-ivory">
@@ -151,13 +172,13 @@ export default function WorkPage() {
                   type="button"
                   onClick={closeProject}
                   aria-label="Close modal"
-                  className="p-1.5 rounded-sm border border-outline text-on-surface-variant hover:text-charcoal cursor-pointer"
+                  className="p-1.5 border border-outline text-on-surface-variant hover:text-charcoal cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 text-sm text-on-surface-variant bg-ivory p-4 rounded-sm border border-outline">
+              <div className="grid grid-cols-1 gap-3 text-sm text-on-surface-variant bg-ivory p-4 border border-outline">
                 <p>
                   <strong className="text-charcoal">Challenge:</strong> {activeProject.challenge}
                 </p>
@@ -172,9 +193,8 @@ export default function WorkPage() {
                 </h3>
                 <ul className="flex flex-col gap-2">
                   {activeProject.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-charcoal">
-                      <CheckCircle2 className="w-4 h-4 text-forest shrink-0 mt-0.5" />
-                      <span>{f}</span>
+                    <li key={f} className="text-sm text-charcoal border-l-2 border-clay pl-3">
+                      {f}
                     </li>
                   ))}
                 </ul>
@@ -185,7 +205,7 @@ export default function WorkPage() {
                   {activeProject.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 rounded-sm bg-mist border border-outline font-mono text-[11px] text-charcoal"
+                      className="px-2 py-0.5 bg-mist border border-outline font-mono text-[11px] text-charcoal"
                     >
                       {tech}
                     </span>
