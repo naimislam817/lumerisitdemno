@@ -77,7 +77,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         className="w-full max-w-xl bg-surface border border-outline rounded-md shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-outline">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-outline bg-ivory/60">
           <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
           <input
             autoFocus
@@ -87,13 +87,13 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               if (e.key === 'Enter' && results[0]) go(results[0].to);
             }}
             placeholder="Jump to a service (ERP, Pharmacy, Boutique, Networks, Tasks)..."
-            className="w-full bg-transparent text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none"
+            className="w-full bg-transparent text-sm text-charcoal placeholder:text-on-surface-variant focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close quick jump"
-            className="p-1 rounded-sm text-on-surface-variant hover:text-on-surface cursor-pointer"
+            className="p-1 rounded-sm text-on-surface-variant hover:text-charcoal cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -108,13 +108,13 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                 key={`${item.group}-${item.label}`}
                 type="button"
                 onClick={() => go(item.to)}
-                className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-warm-white transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-mist transition-colors cursor-pointer"
               >
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
+                  <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-clay">
                     {item.group}
                   </span>
-                  <p className="text-sm font-medium text-on-surface">{item.label}</p>
+                  <p className="text-sm font-medium text-charcoal">{item.label}</p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-on-surface-variant shrink-0" />
               </button>

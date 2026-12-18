@@ -2,8 +2,17 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { ArrowRight, CheckCircle2, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/agency';
+import { EditorialArt } from '../components/EditorialArt';
 
-const CATEGORIES = ['All', 'Boutique & Pharmacy', 'E-Commerce', 'ERP & Software', 'Networks & Cloud', 'Automation'] as const;
+const CATEGORIES = [
+  'All',
+  'Boutique & Retail',
+  'Pharmacy & Healthcare',
+  'E-Commerce',
+  'ERP & Software',
+  'Networks & Cloud',
+  'Automation',
+] as const;
 
 export default function WorkPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -25,16 +34,16 @@ export default function WorkPage() {
 
   return (
     <>
-      <section className="bg-warm-white border-b border-outline py-14 lg:py-20">
+      <section className="bg-ivory border-b border-outline py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-5">
-          <span className="font-label text-xs uppercase tracking-widest text-on-surface-variant">
-            Capability Showcases
+          <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
+            Demonstration Portfolio
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-on-surface max-w-3xl">
-            Selected Work &amp; System Architectures.
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] text-charcoal max-w-3xl">
+            Architectural showcases across web, ERP, and networks.
           </h1>
-          <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl">
-            Clearly labelled demonstration projects illustrating our craft across boutique retail, pharmacy systems, ERP software, networks, and automation.
+          <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+            Each showcase below is explicitly labelled as a <strong className="text-charcoal">Demonstration Project</strong> illustrating our architecture, interface craft, and integration design—distinct from verified client engagements.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             {CATEGORIES.map((c) => (
@@ -44,8 +53,8 @@ export default function WorkPage() {
                 onClick={() => setCategory(c)}
                 className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
                   category === c
-                    ? 'bg-primary text-on-primary border-primary'
-                    : 'bg-surface text-on-surface-variant border-outline hover:border-primary'
+                    ? 'bg-forest text-white border-forest'
+                    : 'bg-surface text-on-surface-variant border-outline hover:border-forest'
                 }`}
               >
                 {c}
@@ -55,44 +64,49 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-14 lg:py-20">
+      <section className="bg-mist py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((proj) => (
             <article
               key={proj.id}
-              className="group bg-surface border border-outline rounded-md overflow-hidden flex flex-col justify-between hover:border-primary transition-colors"
+              className="group bg-surface border border-outline rounded-md overflow-hidden flex flex-col justify-between hover:border-forest transition-colors"
             >
               <div>
-                <div className="border-b border-outline aspect-video bg-warm-white overflow-hidden">
+                <div className="border-b border-outline aspect-[16/10] bg-ivory overflow-hidden">
                   {proj.image ? (
-                    <img src={proj.image} alt={proj.title} className="w-full h-full object-cover" loading="lazy" />
+                    <img
+                      src={proj.image}
+                      alt={proj.title}
+                      className="w-full h-full object-cover editorial-image-drift"
+                      loading="lazy"
+                    />
                   ) : (
-                    <div className="w-full h-full lr-panel flex flex-col items-center justify-center p-6 text-center">
-                      <span className="text-[11px] uppercase tracking-widest text-on-surface-variant font-semibold">
-                        {proj.category}
-                      </span>
-                      <p className="font-title text-base font-semibold text-on-surface mt-1">{proj.metrics[0]}</p>
-                    </div>
+                    <EditorialArt variant={proj.art} className="editorial-image-drift" />
                   )}
                 </div>
-                <div className="p-6 flex flex-col gap-2.5">
+                <div className="p-6 flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] uppercase tracking-wider font-semibold text-on-surface-variant">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">
                       {proj.category}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-gold-tint text-on-gold-tint text-[11px] font-semibold">
-                      {proj.badge}
+                    <span className="px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-mono text-[10px] font-semibold">
+                      {proj.status}
                     </span>
                   </div>
-                  <h2 className="font-title text-lg font-semibold text-on-surface">{proj.title}</h2>
-                  <p className="text-sm text-on-surface-variant leading-relaxed">{proj.summary}</p>
+                  <h2 className="font-title text-lg font-bold text-charcoal">{proj.title}</h2>
+                  <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    <strong className="text-charcoal font-semibold">Challenge:</strong> {proj.challenge}
+                  </p>
+                  <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    <strong className="text-charcoal font-semibold">Solution:</strong> {proj.solution}
+                  </p>
                 </div>
               </div>
               <div className="px-6 pb-6 pt-2 flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => openProject(proj)}
-                  className="inline-flex items-center gap-1.5 font-label text-sm font-semibold text-on-surface hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:underline cursor-pointer"
                 >
                   <span>Inspect Blueprint</span>
                   <ArrowRight className="w-4 h-4" />
@@ -112,67 +126,79 @@ export default function WorkPage() {
           aria-label={activeProject.title}
         >
           <div
-            className="w-full max-w-xl bg-surface border border-outline rounded-md shadow-2xl p-6 sm:p-8 flex flex-col gap-5"
+            className="w-full max-w-xl bg-surface border border-outline rounded-md shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <span className="px-2.5 py-0.5 rounded-full bg-gold-tint text-on-gold-tint text-[11px] font-semibold">
-                  {activeProject.category} · {activeProject.badge}
-                </span>
-                <h2 className="font-headline text-2xl font-bold text-on-surface mt-2">
-                  {activeProject.title}
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={closeProject}
-                aria-label="Close modal"
-                className="p-1.5 rounded-sm border border-outline text-on-surface-variant hover:text-on-surface cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
+            <div className="aspect-[16/7] border-b border-outline bg-ivory">
+              {activeProject.image ? (
+                <img src={activeProject.image} alt={activeProject.title} className="w-full h-full object-cover" />
+              ) : (
+                <EditorialArt variant={activeProject.art} />
+              )}
             </div>
 
-            <p className="text-sm text-on-surface-variant leading-relaxed">{activeProject.summary}</p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {activeProject.metrics.map((m) => (
-                <div key={m} className="bg-warm-white border border-outline rounded-sm p-3 text-xs font-semibold text-on-surface">
-                  {m}
-                </div>
-              ))}
-            </div>
-
-            <div>
-              <h3 className="text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-2">
-                Architecture Highlights
-              </h3>
-              <ul className="flex flex-col gap-2">
-                {activeProject.architecture.map((a) => (
-                  <li key={a} className="flex items-start gap-2 text-sm text-on-surface">
-                    <CheckCircle2 className="w-4 h-4 text-signature-gold shrink-0 mt-0.5" />
-                    <span>{a}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-outline">
-              <div className="flex flex-wrap gap-1.5">
-                {activeProject.stack.map((tech) => (
-                  <span key={tech} className="px-2 py-0.5 rounded bg-warm-white border border-outline text-[11px] text-on-surface-variant">
-                    {tech}
+            <div className="p-6 sm:p-8 flex flex-col gap-5">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-mono text-[10px] font-semibold">
+                    {activeProject.category} · {activeProject.status}
                   </span>
-                ))}
+                  <h2 className="font-display text-2xl sm:text-3xl text-charcoal mt-2">
+                    {activeProject.title}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={closeProject}
+                  aria-label="Close modal"
+                  className="p-1.5 rounded-sm border border-outline text-on-surface-variant hover:text-charcoal cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
-              <Link
-                to={`/contact?service=${encodeURIComponent(activeProject.title)}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary text-sm font-semibold hover:bg-dark-section"
-              >
-                <span>Build Similar</span>
-                <ArrowRight className="w-4 h-4 text-signature-gold" />
-              </Link>
+
+              <div className="grid grid-cols-1 gap-3 text-sm text-on-surface-variant bg-ivory p-4 rounded-sm border border-outline">
+                <p>
+                  <strong className="text-charcoal">Challenge:</strong> {activeProject.challenge}
+                </p>
+                <p>
+                  <strong className="text-charcoal">Proposed Solution:</strong> {activeProject.solution}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-2">
+                  Key Architectural Features
+                </h3>
+                <ul className="flex flex-col gap-2">
+                  {activeProject.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-sm text-charcoal">
+                      <CheckCircle2 className="w-4 h-4 text-forest shrink-0 mt-0.5" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-outline">
+                <div className="flex flex-wrap gap-1.5">
+                  {activeProject.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 rounded-sm bg-mist border border-outline font-mono text-[11px] text-charcoal"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  to={`/contact?service=${encodeURIComponent(activeProject.title)}`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep"
+                >
+                  <span>Discuss Similar Build</span>
+                  <ArrowRight className="w-4 h-4 text-lime" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

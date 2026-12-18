@@ -20,13 +20,16 @@ export async function contactAction({ request }: ActionFunctionArgs): Promise<Br
   const fd = await request.formData();
   const name = String(fd.get('name') ?? '').trim();
   const email = String(fd.get('email') ?? '').trim();
-  const tier = String(fd.get('tier') ?? 'Full Build');
-  const channel = String(fd.get('channel') ?? 'Direct (.com.au)');
+  const tier = String(fd.get('tier') ?? 'End-to-End Build');
+  const channel = String(fd.get('channel') ?? 'Direct (lumerisit.com.au)');
   const service = String(fd.get('service') ?? SERVICES[0].title);
   const details = String(fd.get('details') ?? '').trim();
 
   if (!name || !email.includes('@') || details.length < 10) {
-    return { ok: false, error: 'Please provide your name, a valid email, and at least a short project brief.' };
+    return {
+      ok: false,
+      error: 'Please enter your name, a valid email address, and a brief note on what you are building.',
+    };
   }
 
   const refId = `LMR-${Date.now().toString(36).toUpperCase().slice(-6)}`;
@@ -41,58 +44,63 @@ export default function ContactPage() {
   const [params] = useSearchParams();
   const actionData = useActionData() as BriefReceipt | undefined;
 
-  const defaultTier = params.get('tier') ?? 'Full Build';
+  const defaultTier = params.get('tier') ?? 'End-to-End Build';
   const defaultService = params.get('service') ?? SERVICES[0].title;
-  const defaultChannel = params.get('channel') ?? 'Direct';
+  const defaultChannel = params.get('channel') ?? 'Direct (lumerisit.com.au)';
   const defaultIndustry = params.get('industry');
+  const defaultAudience = params.get('audience');
+  const defaultBrief =
+    params.get('brief') ??
+    (defaultAudience ? `Audience Pathway: ${defaultAudience}\n` : '');
 
   return (
-    <section className="bg-warm-white py-14 lg:py-20">
+    <section className="bg-ivory py-14 lg:py-20">
       <div className="max-w-5xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-5 flex flex-col gap-5">
-          <span className="font-label text-xs uppercase tracking-widest text-on-surface-variant">
-            Start an Engagement
+          <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
+            Start a Conversation
           </span>
-          <h1 className="font-display text-4xl font-bold tracking-tight text-on-surface">
-            Let&apos;s Ship Your Next Solution.
+          <h1 className="font-display text-4xl sm:text-5xl leading-[1.08] text-charcoal">
+            Let&apos;s make something meaningful.
           </h1>
           <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
-            Share your task, storefront, ERP, or network goals. We reply with a clear next step within 1 business day (AEST/AWST).
+            Share what you are building or improving—from a targeted remote fix to a boutique storefront, pharmacy portal, custom ERP, or office network. We review every brief personally.
           </p>
 
           <div className="bg-surface border border-outline rounded-md p-5 flex flex-col gap-3 text-sm">
-            <div className="flex items-center gap-2 font-semibold text-on-surface">
-              <Mail className="w-4 h-4 text-signature-gold" />
+            <div className="flex items-center gap-2 font-semibold text-charcoal">
+              <Mail className="w-4 h-4 text-clay" />
               <a href={`mailto:${BRAND.email}`} className="hover:underline">
                 {BRAND.email}
               </a>
             </div>
-            <p className="text-xs text-on-surface-variant">
-              Available for direct Australian contracts ({BRAND.domain}), Fiverr milestones, and Upwork agency sprints.
+            <p className="text-xs text-on-surface-variant leading-relaxed">
+              Operating remote-first from Australia ({BRAND.domain}) with AEST/AWST overlap and international hiring via Fiverr and Upwork.
             </p>
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-surface border border-outline rounded-md p-6 sm:p-8 shadow-sm">
+        <div className="lg:col-span-7 bg-surface border border-outline rounded-md p-6 sm:p-8 shadow-xs">
           {actionData?.ok && actionData.summary ? (
             <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-2.5 text-on-surface">
-                <CheckCircle2 className="w-6 h-6 text-signature-gold shrink-0" />
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="w-6 h-6 text-forest shrink-0" />
                 <div>
-                  <p className="text-xs uppercase tracking-wider font-semibold text-on-surface-variant">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-clay">
                     Brief Prepared · Ref {actionData.refId}
                   </p>
-                  <h2 className="font-headline text-2xl font-bold">Ready for Kickoff</h2>
+                  <h2 className="font-display text-3xl text-charcoal">Ready to Send</h2>
                 </div>
               </div>
-              <p className="text-sm text-on-surface-variant">
-                Your structured brief has been validated locally. Click below to dispatch it directly via your email client, or copy your reference ID ({actionData.refId}) when messaging us on Fiverr or Upwork.
+              <p className="text-sm text-on-surface-variant leading-relaxed">
+                Your project brief is formatted below. Click to send via your email client, or reference{' '}
+                <span className="font-mono font-semibold text-charcoal">{actionData.refId}</span> when reaching out on Fiverr or Upwork.
               </p>
-              <div className="bg-warm-white border border-outline rounded-sm p-4 text-xs sm:text-sm flex flex-col gap-1.5">
-                <p><strong>Mode:</strong> {actionData.summary.tier} ({actionData.summary.channel})</p>
+              <div className="bg-mist border border-outline rounded-sm p-4 text-xs sm:text-sm flex flex-col gap-1.5">
+                <p><strong>Engagement:</strong> {actionData.summary.tier} ({actionData.summary.channel})</p>
                 <p><strong>Capability:</strong> {actionData.summary.service}</p>
-                <p><strong>Client:</strong> {actionData.summary.name} ({actionData.summary.email})</p>
-                <p className="pt-1 text-on-surface-variant">{actionData.summary.details}</p>
+                <p><strong>Contact:</strong> {actionData.summary.name} ({actionData.summary.email})</p>
+                <p className="pt-1 whitespace-pre-line text-on-surface-variant">{actionData.summary.details}</p>
               </div>
               <a
                 href={`mailto:${BRAND.email}?subject=${encodeURIComponent(
@@ -100,23 +108,23 @@ export default function ContactPage() {
                 )}&body=${encodeURIComponent(
                   `Name: ${actionData.summary.name}\nChannel: ${actionData.summary.channel}\n\n${actionData.summary.details}`,
                 )}`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-primary text-on-primary font-label text-sm font-semibold hover:bg-dark-section w-fit"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep w-fit"
               >
-                <Send className="w-4 h-4 text-signature-gold" />
+                <Send className="w-4 h-4 text-lime" />
                 <span>Send via Email Client</span>
               </a>
             </div>
           ) : (
             <Form method="post" className="flex flex-col gap-4">
               {actionData?.error && (
-                <p className="p-3 rounded-sm bg-red-50 border border-red-200 text-xs sm:text-sm text-red-800">
+                <p className="p-3 rounded-sm bg-red-50 border border-red-200 text-xs sm:text-sm text-red-900">
                   {actionData.error}
                 </p>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1">
+                  <label htmlFor="name" className="block font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-1">
                     Your Name
                   </label>
                   <input
@@ -124,12 +132,12 @@ export default function ContactPage() {
                     name="name"
                     required
                     placeholder="Alex Morgan"
-                    className="w-full rounded-sm border border-outline bg-warm-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-signature-gold"
+                    className="w-full rounded-sm border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1">
-                    Work Email
+                  <label htmlFor="email" className="block font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-1">
+                    Email Address
                   </label>
                   <input
                     id="email"
@@ -137,47 +145,48 @@ export default function ContactPage() {
                     type="email"
                     required
                     placeholder="alex@company.com.au"
-                    className="w-full rounded-sm border border-outline bg-warm-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-signature-gold"
+                    className="w-full rounded-sm border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="tier" className="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1">
-                    Engagement Mode
+                  <label htmlFor="tier" className="block font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-1">
+                    Engagement Type
                   </label>
                   <select
                     id="tier"
                     name="tier"
                     defaultValue={defaultTier}
-                    className="w-full rounded-sm border border-outline bg-warm-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-signature-gold"
+                    className="w-full rounded-sm border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                   >
-                    <option value="Quick Task">Quick Remote Task (24–72h)</option>
-                    <option value="Full Build">Full Project Build (Fixed SOW)</option>
-                    <option value="Retainer">Managed Monthly Retainer</option>
+                    <option value="Focused Remote Task">Focused Remote Task</option>
+                    <option value="End-to-End Build">End-to-End Build</option>
+                    <option value="Advisory & Audit">Advisory &amp; Audit</option>
+                    <option value="Ongoing Partnership">Ongoing Partnership</option>
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="channel" className="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1">
+                  <label htmlFor="channel" className="block font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-1">
                     Preferred Channel
                   </label>
                   <select
                     id="channel"
                     name="channel"
                     defaultValue={defaultChannel}
-                    className="w-full rounded-sm border border-outline bg-warm-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-signature-gold"
+                    className="w-full rounded-sm border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                   >
-                    <option value="Direct">Direct (lumerisit.com.au)</option>
-                    <option value="Fiverr">Fiverr Order / Custom Offer</option>
+                    <option value="Direct (lumerisit.com.au)">Direct (lumerisit.com.au)</option>
+                    <option value="Fiverr">Fiverr Milestone</option>
                     <option value="Upwork">Upwork Contract</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="service" className="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1">
-                  Primary Service / Solution
+                <label htmlFor="service" className="block font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-1">
+                  Primary Service / Focus
                 </label>
                 <input
                   id="service"
@@ -185,30 +194,31 @@ export default function ContactPage() {
                   defaultValue={
                     defaultIndustry ? `${defaultService} (${defaultIndustry})` : defaultService
                   }
-                  className="w-full rounded-sm border border-outline bg-warm-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-signature-gold"
+                  className="w-full rounded-sm border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                 />
               </div>
 
               <div>
-                <label htmlFor="details" className="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1">
-                  Project or Task Brief
+                <label htmlFor="details" className="block font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-1">
+                  Project Brief
                 </label>
                 <textarea
                   id="details"
                   name="details"
-                  rows={4}
+                  rows={5}
                   required
-                  placeholder="Describe what you need built or fixed (e.g., boutique storefront + Shopify stock sync, pharmacy refill portal, custom ERP, office VPN/network, or urgent React bug fix)..."
-                  className="w-full rounded-sm border border-outline bg-warm-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-signature-gold"
+                  defaultValue={defaultBrief}
+                  placeholder="Tell us about your goals, current systems, or what you'd like to build..."
+                  className="w-full rounded-sm border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-primary text-on-primary font-label text-sm font-semibold hover:bg-dark-section transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep transition-colors cursor-pointer"
               >
-                <span>Generate &amp; Submit Brief</span>
-                <Send className="w-4 h-4 text-signature-gold" />
+                <span>Prepare &amp; Submit Brief</span>
+                <Send className="w-4 h-4 text-lime" />
               </button>
             </Form>
           )}

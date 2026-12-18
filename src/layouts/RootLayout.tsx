@@ -1,13 +1,27 @@
 import { Suspense, useEffect, useState } from 'react';
-import { Outlet, ScrollRestoration, useNavigation } from 'react-router';
+import { Outlet, ScrollRestoration, useNavigation, useSearchParams } from 'react-router';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { CommandPalette } from '../components/CommandPalette';
+import { ThemeCustomizer } from '../components/ThemeCustomizer';
+import { applyPaletteToDocument, loadSavedPalette } from '../data/themePresets';
 
 export default function RootLayout() {
+  const [searchParams] = useSearchParams();
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [studioOpen, setStudioOpen] = useState(
+    () => import.meta.env.DEV || searchParams.get('studio') === '1',
+  );
   const navigation = useNavigation();
   const isNavigating = navigation.state === 'loading';
+
+  useEffect(() => {
+    applyPaletteToDocument(loadSavedPalette());
+  }, []);
+
+  useEffect(() => {
+    if (searchParams.get('studio') === '1') setStudioOpen(true);
+  }, [searchParams]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -23,11 +37,11 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+    <div className="min-h-screen flex flex-col bg-ivory text-charcoal">
       {isNavigating && (
         <div
           aria-hidden="true"
-          className="fixed top-0 inset-x-0 z-50 h-0.5 bg-signature-gold animate-pulse"
+          className="fixed top-0 inset-x-0 z-50 h-0.5 bg-clay animate-pulse"
         />
       )}
 
@@ -36,8 +50,8 @@ export default function RootLayout() {
       <main className="flex-1">
         <Suspense
           fallback={
-            <div className="max-w-7xl mx-auto px-5 lg:px-10 py-24 text-sm text-on-surface-variant">
-              Loading view…
+            <div className="max-w-7xl mx-auto px-5 lg:px-10 py-24 font-mono text-xs uppercase tracking-widest text-on-surface-variant">
+              Loading experience…
             </div>
           }
         >
@@ -45,8 +59,9 @@ export default function RootLayout() {
         </Suspense>
       </main>
 
-      <Footer />
+      <Footer onOpenStudio={() => setStudioOpen(true)} />
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+      <ThemeCustomizer open={studioOpen} onClose={() => setStudioOpen(false)} />
       <ScrollRestoration />
     </div>
   );

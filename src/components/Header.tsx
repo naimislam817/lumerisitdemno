@@ -9,10 +9,10 @@ interface HeaderProps {
 }
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `font-label text-[15px] font-semibold py-1 transition-colors ${
+  `relative font-label text-sm font-semibold py-1.5 transition-colors ${
     isActive
-      ? 'text-on-surface border-b-2 border-signature-gold'
-      : 'text-on-surface-variant hover:text-on-surface'
+      ? 'text-forest after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-clay'
+      : 'text-on-surface-variant hover:text-forest'
   }`;
 
 export function Header({ onOpenCommand }: HeaderProps) {
@@ -21,27 +21,27 @@ export function Header({ onOpenCommand }: HeaderProps) {
   const [openMenu, setOpenMenu] = useState<'services' | 'industries' | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 14);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-surface/95 backdrop-blur-xs border-b border-outline transition-shadow ${
+      className={`sticky top-0 z-40 bg-ivory/95 backdrop-blur-xs border-b border-outline transition-shadow ${
         scrolled ? 'shadow-sm' : ''
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 lg:px-10 h-20 flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-5 lg:px-10 h-20 flex items-center justify-between gap-5">
         <Link
           to="/"
           aria-label="Lumeris IT Home"
-          className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signature-gold rounded-sm"
+          className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay rounded-sm"
         >
           <BrandLogo size="lg" />
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
           <NavLink to="/" end className={navLinkClass}>
             Home
           </NavLink>
@@ -58,7 +58,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
               }
             >
               <span>Services</span>
-              <ChevronDown className="w-4 h-4" />
+              <ChevronDown className="w-3.5 h-3.5" />
             </NavLink>
             {openMenu === 'services' && (
               <div className="absolute left-0 top-full pt-2 w-80 z-50">
@@ -66,9 +66,9 @@ export function Header({ onOpenCommand }: HeaderProps) {
                   <Link
                     to="/services"
                     onClick={() => setOpenMenu(null)}
-                    className="px-3 py-2 rounded-sm hover:bg-warm-white text-xs font-semibold uppercase tracking-wider text-on-surface"
+                    className="px-3 py-2 rounded-sm hover:bg-mist font-mono text-[11px] font-medium uppercase tracking-wider text-forest"
                   >
-                    All Services & Scope Estimator →
+                    All Services Overview →
                   </Link>
                   <div className="border-t border-outline my-1" />
                   {SERVICES.map((s) => (
@@ -76,7 +76,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
                       key={s.slug}
                       to={`/services#${s.slug}`}
                       onClick={() => setOpenMenu(null)}
-                      className="px-3 py-2 rounded-sm hover:bg-warm-white text-sm text-on-surface-variant hover:text-on-surface"
+                      className="px-3 py-2 rounded-sm hover:bg-ivory text-sm text-on-surface-variant hover:text-charcoal"
                     >
                       {s.title}
                     </Link>
@@ -98,7 +98,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
               }
             >
               <span>Industries</span>
-              <ChevronDown className="w-4 h-4" />
+              <ChevronDown className="w-3.5 h-3.5" />
             </NavLink>
             {openMenu === 'industries' && (
               <div className="absolute left-0 top-full pt-2 w-64 z-50">
@@ -106,17 +106,17 @@ export function Header({ onOpenCommand }: HeaderProps) {
                   <Link
                     to="/industries"
                     onClick={() => setOpenMenu(null)}
-                    className="px-3 py-2 rounded-sm hover:bg-warm-white text-xs font-semibold uppercase tracking-wider text-on-surface"
+                    className="px-3 py-2 rounded-sm hover:bg-mist font-mono text-[11px] font-medium uppercase tracking-wider text-forest"
                   >
-                    All 8 Sectors →
+                    All 8 Industries →
                   </Link>
                   <div className="border-t border-outline my-1" />
-                  {INDUSTRIES.slice(0, 6).map((ind) => (
+                  {INDUSTRIES.map((ind) => (
                     <Link
                       key={ind.slug}
                       to={`/industries#${ind.slug}`}
                       onClick={() => setOpenMenu(null)}
-                      className="px-3 py-2 rounded-sm hover:bg-warm-white text-sm text-on-surface-variant hover:text-on-surface"
+                      className="px-3 py-2 rounded-sm hover:bg-ivory text-sm text-on-surface-variant hover:text-charcoal"
                     >
                       {ind.name}
                     </Link>
@@ -132,25 +132,25 @@ export function Header({ onOpenCommand }: HeaderProps) {
           <NavLink to="/about" className={navLinkClass}>
             About
           </NavLink>
+          <NavLink to="/contact" className={navLinkClass}>
+            Contact
+          </NavLink>
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2.5">
           <button
             type="button"
             onClick={onOpenCommand}
             aria-label="Quick search (Ctrl+K)"
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-sm border border-outline bg-warm-white text-xs text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-3 py-2 rounded-sm border border-outline bg-surface text-xs text-on-surface-variant hover:border-forest hover:bg-mist transition-colors cursor-pointer"
           >
             <Search className="w-3.5 h-3.5" />
-            <span>Quick Jump</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-surface border border-outline text-[10px] font-semibold">
-              ⌘K
-            </kbd>
+            <kbd className="font-mono text-[10px] font-medium">⌘K</kbd>
           </button>
 
           <Link
             to="/contact"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-primary text-on-primary font-label text-sm font-semibold hover:bg-dark-section transition-colors"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-forest text-white font-label text-sm font-semibold hover:bg-forest-deep transition-colors"
           >
             Book a Discovery Call
           </Link>
@@ -161,7 +161,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
             type="button"
             onClick={onOpenCommand}
             aria-label="Quick search"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline text-on-surface"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline bg-surface text-charcoal"
           >
             <Search className="w-4 h-4" />
           </button>
@@ -170,7 +170,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline text-on-surface"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline bg-surface text-charcoal"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -178,13 +178,13 @@ export function Header({ onOpenCommand }: HeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden bg-surface border-t border-outline px-5 py-5 flex flex-col gap-3">
+        <div className="lg:hidden bg-surface border-t border-outline px-5 py-5 flex flex-col gap-2">
           {[
             ['/', 'Home'],
-            ['/services', 'Services & Scope Estimator'],
+            ['/services', 'Services'],
             ['/industries', 'Industries'],
             ['/work', 'Our Work'],
-            ['/about', 'About & Process'],
+            ['/about', 'About'],
             ['/contact', 'Contact'],
           ].map(([to, label]) => (
             <NavLink
@@ -193,8 +193,8 @@ export function Header({ onOpenCommand }: HeaderProps) {
               end={to === '/'}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `py-2 font-label text-sm font-semibold ${
-                  isActive ? 'text-on-surface border-l-2 border-signature-gold pl-3' : 'text-on-surface-variant'
+                `py-2.5 font-label text-sm font-semibold ${
+                  isActive ? 'text-forest border-l-2 border-clay pl-3' : 'text-on-surface-variant'
                 }`
               }
             >
@@ -204,7 +204,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
           <Link
             to="/contact"
             onClick={() => setMobileOpen(false)}
-            className="inline-flex items-center justify-center px-5 py-3 rounded-sm bg-primary text-on-primary font-label text-sm font-semibold mt-1"
+            className="inline-flex items-center justify-center px-5 py-3 rounded-sm bg-forest text-white font-label text-sm font-semibold mt-2"
           >
             Book a Discovery Call
           </Link>

@@ -1,48 +1,79 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #111111;
-  --color-on-primary: #ffffff;
-  --color-signature-gold: #d6a83d;
-  --color-on-signature-gold: #111111;
-  --color-gold-tint: #ffefd4;
-  --color-on-gold-tint: #261a00;
-  --color-warm-white: #f7f6f2;
-  --color-surface: #ffffff;
-  --color-surface-container: #f2f1ed;
-  --color-on-surface: #111111;
-  --color-on-surface-variant: #666666;
-  --color-outline: #e9e7e1;
-  --color-dark-section: #171717;
-  --color-on-dark-section: #f7f6f2;
-  --color-dark-surface-card: #222222;
-  --color-dark-muted: #adabaa;
+:root {
+  --lumeris-forest: #183d35;
+  --lumeris-forest-deep: #112c26;
+  --lumeris-forest-card: #1f4b41;
+  --lumeris-sage: #a7b9a5;
+  --lumeris-ivory: #f6f3ea;
+  --lumeris-charcoal: #202923;
+  --lumeris-clay: #c58d70;
+  --lumeris-lime: #d4e5a5;
+  --lumeris-white: #ffffff;
+  --lumeris-mist: #e8eee7;
+}
 
-  --font-display: "Manrope", system-ui, sans-serif;
-  --font-headline: "Manrope", system-ui, sans-serif;
+@theme {
+  --color-forest: var(--lumeris-forest);
+  --color-forest-deep: var(--lumeris-forest-deep);
+  --color-forest-card: var(--lumeris-forest-card);
+  --color-sage: var(--lumeris-sage);
+  --color-ivory: var(--lumeris-ivory);
+  --color-charcoal: var(--lumeris-charcoal);
+  --color-clay: var(--lumeris-clay);
+  --color-lime: var(--lumeris-lime);
+  --color-surface: var(--lumeris-white);
+  --color-mist: var(--lumeris-mist);
+
+  --color-primary: var(--lumeris-forest);
+  --color-on-primary: var(--lumeris-white);
+  --color-on-surface: var(--lumeris-charcoal);
+  --color-on-surface-variant: color-mix(in srgb, var(--lumeris-charcoal) 72%, var(--lumeris-ivory));
+  --color-outline: color-mix(in srgb, var(--lumeris-sage) 45%, var(--lumeris-ivory));
+  --color-dark-section: var(--lumeris-forest);
+  --color-on-dark-section: var(--lumeris-ivory);
+  --color-dark-surface-card: var(--lumeris-forest-card);
+  --color-dark-muted: var(--lumeris-sage);
+
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-headline: "DM Serif Display", Georgia, serif;
   --font-title: "Manrope", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-label: "Inter", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-label: "Manrope", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-script: "Caveat", "Segoe Script", cursive;
 }
 
 @layer base {
   body {
-    background-color: var(--color-surface);
-    color: var(--color-on-surface);
+    background-color: var(--lumeris-ivory);
+    color: var(--lumeris-charcoal);
+    font-family: var(--font-body);
   }
 }
 
 .lr-twinkle {
-  animation: lr-twinkle 6s ease-in-out infinite;
+  animation: lr-twinkle 7s ease-in-out infinite;
 }
 
 .lr-panel {
-  background: radial-gradient(ellipse at 30% 20%, #fff6de 0%, #f7f6f2 55%, #efede6 100%);
+  background: radial-gradient(
+    ellipse at 30% 20%,
+    var(--lumeris-ivory) 0%,
+    var(--lumeris-mist) 62%,
+    color-mix(in srgb, var(--lumeris-sage) 25%, var(--lumeris-mist)) 100%
+  );
+}
+
+.editorial-image-drift {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .editorial-image-drift {
+  transform: scale(1.035);
 }
 
 @keyframes lr-twinkle {
-  0%, 100% { opacity: 0.85; transform: scale(1) rotate(0deg); }
+  0%, 100% { opacity: 0.88; transform: scale(1) rotate(0deg); }
   50% { opacity: 1; transform: scale(1.1) rotate(6deg); }
 }
 
