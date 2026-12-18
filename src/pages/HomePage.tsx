@@ -63,31 +63,37 @@ export default function HomePage() {
             </h1>
 
             <p className="text-base sm:text-lg text-on-surface-variant max-w-xl leading-relaxed">
-              We turn ambitious ideas into meaningful digital experiences, intelligent systems and technology that helps people and businesses move forward.
+              Websites, e-commerce storefronts, custom ERPs, office networks, and practical AI automation—built in Australia for established businesses and independent founders worldwide.
             </p>
 
             <div className="flex flex-wrap items-center gap-6 pt-1">
-              <Link
-                to="/services"
+              <a
+                href="#project-planner"
                 className="inline-flex items-center gap-2.5 px-7 py-4 rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep transition-colors"
               >
-                <span>Explore Our Solutions</span>
+                <span>Plan a Project Brief</span>
                 <ArrowRight className="w-4 h-4 text-lime" />
+              </a>
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-charcoal border-b border-charcoal pb-1 hover:text-forest hover:border-clay transition-colors"
+              >
+                <span>Explore Solutions</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-charcoal border-b border-charcoal pb-1 hover:text-forest hover:border-clay transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-on-surface-variant hover:text-forest transition-colors"
               >
                 <span>Let&apos;s Talk</span>
-                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="pt-8 mt-2 border-t border-outline grid grid-cols-3 gap-6 max-w-lg">
+            <div className="pt-8 mt-2 border-t border-outline grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-xl">
               {[
-                ['Based in', 'Australia (.com.au)'],
-                ['Coverage', 'AEST / AWST & Global'],
-                ['Engagement', 'Direct · Fiverr · Upwork'],
+                ['Who We Serve', 'Businesses & Solo Founders'],
+                ['What We Deliver', 'Small Tasks to Full Systems'],
+                ['How to Start', 'Direct · Fiverr · Upwork'],
               ].map(([k, v]) => (
                 <div key={k}>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">{k}</p>
@@ -238,11 +244,16 @@ export default function HomePage() {
                 <div className="aspect-[16/9] border border-outline overflow-hidden">
                   <EditorialArt variant={activeService.art} />
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs text-clay">PRACTICE {activeService.num}</span>
-                  <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-medium">
-                    {activeService.engagement}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[10px] px-2 py-0.5 border border-outline bg-ivory text-on-surface-variant">
+                      {activeService.bestFor}
+                    </span>
+                    <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-medium">
+                      {activeService.engagement}
+                    </span>
+                  </div>
                 </div>
                 <p className="text-sm text-on-surface-variant leading-relaxed">
                   {activeService.description}
@@ -260,13 +271,21 @@ export default function HomePage() {
                     </span>
                   ))}
                 </div>
-                <Link
-                  to="/services"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-forest pt-1 hover:underline w-fit"
-                >
-                  <span>View Full Services &amp; Deliverables</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-5 pt-1">
+                  <Link
+                    to={`/contact?tier=${encodeURIComponent(activeService.engagement)}&service=${encodeURIComponent(activeService.title)}`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-forest border-b border-forest pb-0.5 hover:text-clay hover:border-clay"
+                  >
+                    <span>Start With This Practice</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    to="/services"
+                    className="text-sm font-medium text-on-surface-variant hover:text-charcoal"
+                  >
+                    All Services →
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -700,8 +719,20 @@ export default function HomePage() {
 
       {/* INTERACTIVE PROJECT PLANNER */}
       <Reveal>
-        <section className="bg-mist border-b border-outline py-20 lg:py-24">
-          <div className="max-w-7xl mx-auto px-5 lg:px-10">
+        <section id="project-planner" className="bg-mist border-b border-outline py-20 lg:py-24 scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-10">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 border-b border-outline pb-8">
+              {[
+                ['01 · Send a Brief', 'Use the planner below or message us directly via lumerisit.com.au, Fiverr, or Upwork.'],
+                ['02 · Talk to an Engineer', 'We review your setup together in plain English—no sales script and no obligation.'],
+                ['03 · Written Milestone Scope', 'Agree on clear deliverables whether it is a single afternoon task or a multi-phase build.'],
+              ].map(([step, text]) => (
+                <div key={step} className="flex flex-col gap-1">
+                  <span className="font-mono text-xs text-clay">{step}</span>
+                  <p className="text-sm text-on-surface-variant leading-relaxed">{text}</p>
+                </div>
+              ))}
+            </div>
             <ScopeEstimator />
           </div>
         </section>

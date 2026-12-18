@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Form, useActionData, useSearchParams, type ActionFunctionArgs } from 'react-router';
-import { CheckCircle2, Mail, Send } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Mail, Send } from 'lucide-react';
 import { BRAND, SERVICES } from '../data/agency';
 
 interface BriefReceipt {
@@ -43,6 +44,7 @@ export async function contactAction({ request }: ActionFunctionArgs): Promise<Br
 export default function ContactPage() {
   const [params] = useSearchParams();
   const actionData = useActionData() as BriefReceipt | undefined;
+  const [copied, setCopied] = useState(false);
 
   const defaultTier = params.get('tier') ?? 'End-to-End Build';
   const defaultService = params.get('service') ?? SERVICES[0].title;
@@ -51,23 +53,54 @@ export default function ContactPage() {
   const defaultAudience = params.get('audience');
   const defaultBrief =
     params.get('brief') ??
-    (defaultAudience ? `Audience Pathway: ${defaultAudience}\n` : '');
+    (defaultAudience ? `Pathway: ${defaultAudience}\n` : '');
+
+  const copyBrief = async () => {
+    if (!actionData?.summary || !actionData.refId) return;
+    const text = `[${actionData.refId}] ${actionData.summary.tier} via ${actionData.summary.channel}\nCapability: ${actionData.summary.service}\nFrom: ${actionData.summary.name} (${actionData.summary.email})\n\n${actionData.summary.details}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* ignore clipboard error */
+    }
+  };
 
   return (
-    <section className="bg-ivory py-14 lg:py-20">
-      <div className="max-w-5xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <div className="lg:col-span-5 flex flex-col gap-5">
-          <span className="font-mono text-xs uppercase tracking-widest text-clay font-medium">
-            Start a Conversation
-          </span>
-          <h1 className="font-display text-4xl sm:text-5xl leading-[1.08] text-charcoal">
-            Let&apos;s make something meaningful.
-          </h1>
-          <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
-            Tell us what is slowing your week down or what you want to launch next—whether it is a quick remote fix, a boutique or pharmacy site, a custom ERP, or an office network. A real engineer reads and replies to every note.
-          </p>
+    <section className="bg-ivory py-14 lg:py-24">
+      <div className="max-w-5xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="lg:col-span-5 flex flex-col gap-6">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay font-medium">
+              Start a Conversation
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl leading-[1.08] text-charcoal mt-2">
+              Let&apos;s make something meaningful.
+            </h1>
+            <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed mt-3">
+              Tell us what is slowing your week down or what you want to launch next—whether it is a quick remote fix, a boutique or pharmacy site, a custom ERP, or an office network. A real engineer reads and replies to every note.
+            </p>
+          </div>
 
-          <div className="border-t border-outline pt-5 flex flex-col gap-3 text-sm">
+          <div className="border-t border-outline pt-5 flex flex-col gap-4">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">
+              What Happens Next
+            </p>
+            <ol className="flex flex-col gap-3 text-xs sm:text-sm text-on-surface-variant">
+              <li>
+                <strong className="text-charcoal">1. Plain-English review:</strong> We read your brief and reply with clarifying questions or practical options—no obligation.
+              </li>
+              <li>
+                <strong className="text-charcoal">2. Right-sized engagement:</strong> Start with a single remote task, a Fiverr/Upwork milestone, or a fixed-scope SOW.
+              </li>
+              <li>
+                <strong className="text-charcoal">3. Direct engineer access:</strong> Work with the person building your system across AEST/AWST or async global updates.
+              </li>
+            </ol>
+          </div>
+
+          <div className="border-t border-outline pt-5 flex flex-col gap-2.5 text-sm">
             <div className="flex items-center gap-2 font-semibold text-charcoal">
               <Mail className="w-4 h-4 text-clay" />
               <a href={`mailto:${BRAND.email}`} className="hover:underline">
@@ -75,14 +108,14 @@ export default function ContactPage() {
               </a>
             </div>
             <p className="text-xs text-on-surface-variant leading-relaxed">
-              Operating remote-first from Australia ({BRAND.domain}) with AEST/AWST overlap and international hiring via Fiverr and Upwork.
+              Australian remote-first studio ({BRAND.domain}) · Direct, Fiverr &amp; Upwork.
             </p>
           </div>
         </div>
 
         <div className="lg:col-span-7 bg-surface border border-outline p-6 sm:p-10">
           {actionData?.ok && actionData.summary ? (
-            <div className="flex flex-col gap-4">
+            <div className="panel-fade flex flex-col gap-5">
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="w-6 h-6 text-forest shrink-0" />
                 <div>
@@ -93,31 +126,41 @@ export default function ContactPage() {
                 </div>
               </div>
               <p className="text-sm text-on-surface-variant leading-relaxed">
-                Your project brief is formatted below. Click to send via your email client, or reference{' '}
-                <span className="font-mono font-semibold text-charcoal">{actionData.refId}</span> when reaching out on Fiverr or Upwork.
+                Send your formatted brief via your email app below, or copy it in one click to paste into Fiverr, Upwork, or webmail with reference{' '}
+                <span className="font-mono font-semibold text-charcoal">{actionData.refId}</span>.
               </p>
-              <div className="bg-mist border border-outline rounded-sm p-4 text-xs sm:text-sm flex flex-col gap-1.5">
+              <div className="bg-mist border border-outline p-4 text-xs sm:text-sm flex flex-col gap-1.5">
                 <p><strong>Engagement:</strong> {actionData.summary.tier} ({actionData.summary.channel})</p>
                 <p><strong>Capability:</strong> {actionData.summary.service}</p>
                 <p><strong>Contact:</strong> {actionData.summary.name} ({actionData.summary.email})</p>
                 <p className="pt-1 whitespace-pre-line text-on-surface-variant">{actionData.summary.details}</p>
               </div>
-              <a
-                href={`mailto:${BRAND.email}?subject=${encodeURIComponent(
-                  `[${actionData.refId}] ${actionData.summary.tier}: ${actionData.summary.service}`,
-                )}&body=${encodeURIComponent(
-                  `Name: ${actionData.summary.name}\nChannel: ${actionData.summary.channel}\n\n${actionData.summary.details}`,
-                )}`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep w-fit"
-              >
-                <Send className="w-4 h-4 text-lime" />
-                <span>Send via Email Client</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${BRAND.email}?subject=${encodeURIComponent(
+                    `[${actionData.refId}] ${actionData.summary.tier}: ${actionData.summary.service}`,
+                  )}&body=${encodeURIComponent(
+                    `Name: ${actionData.summary.name}\nChannel: ${actionData.summary.channel}\n\n${actionData.summary.details}`,
+                  )}`}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep"
+                >
+                  <Send className="w-4 h-4 text-lime" />
+                  <span>Open in Email Client</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={copyBrief}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm border border-outline bg-ivory text-charcoal text-sm font-semibold hover:border-forest cursor-pointer"
+                >
+                  {copied ? <Check className="w-4 h-4 text-forest" /> : <Copy className="w-4 h-4" />}
+                  <span>{copied ? 'Copied Brief' : 'Copy Brief'}</span>
+                </button>
+              </div>
             </div>
           ) : (
             <Form method="post" className="flex flex-col gap-4">
               {actionData?.error && (
-                <p className="p-3 rounded-sm bg-red-50 border border-red-200 text-xs sm:text-sm text-red-900">
+                <p className="p-3 bg-red-50 border border-red-200 text-xs sm:text-sm text-red-900">
                   {actionData.error}
                 </p>
               )}
@@ -132,7 +175,7 @@ export default function ContactPage() {
                     name="name"
                     required
                     placeholder="Alex Morgan"
-                    className="w-full rounded-sm border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                    className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                   />
                 </div>
                 <div>
@@ -145,7 +188,7 @@ export default function ContactPage() {
                     type="email"
                     required
                     placeholder="alex@company.com.au"
-                    className="w-full rounded-sm border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                    className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                   />
                 </div>
               </div>
@@ -159,7 +202,7 @@ export default function ContactPage() {
                     id="tier"
                     name="tier"
                     defaultValue={defaultTier}
-                    className="w-full rounded-sm border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                    className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                   >
                     <option value="Focused Remote Task">Focused Remote Task</option>
                     <option value="End-to-End Build">End-to-End Build</option>
@@ -175,7 +218,7 @@ export default function ContactPage() {
                     id="channel"
                     name="channel"
                     defaultValue={defaultChannel}
-                    className="w-full rounded-sm border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                    className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                   >
                     <option value="Direct (lumerisit.com.au)">Direct (lumerisit.com.au)</option>
                     <option value="Fiverr">Fiverr Milestone</option>
@@ -194,7 +237,7 @@ export default function ContactPage() {
                   defaultValue={
                     defaultIndustry ? `${defaultService} (${defaultIndustry})` : defaultService
                   }
-                  className="w-full rounded-sm border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                  className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                 />
               </div>
 
@@ -208,8 +251,8 @@ export default function ContactPage() {
                   rows={5}
                   required
                   defaultValue={defaultBrief}
-                  placeholder="Tell us about your goals, current systems, or what you'd like to build..."
-                  className="w-full rounded-sm border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                  placeholder="Tell us about your goals, current systems, or what you'd like to build or fix..."
+                  className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
                 />
               </div>
 

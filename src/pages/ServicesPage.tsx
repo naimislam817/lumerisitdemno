@@ -63,11 +63,16 @@ export default function ServicesPage() {
               className="py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start scroll-mt-24"
             >
               <div className="lg:col-span-5 flex flex-col gap-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs text-clay">PRACTICE {s.num}</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-mono text-[11px] font-medium">
-                    {s.engagement}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="px-2 py-0.5 border border-outline bg-ivory font-mono text-[10px] text-on-surface-variant">
+                      {s.bestFor}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-mono text-[11px] font-medium">
+                      {s.engagement}
+                    </span>
+                  </div>
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl text-charcoal leading-tight">
                   {s.title}

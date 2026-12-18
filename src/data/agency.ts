@@ -20,6 +20,7 @@ export interface ServiceItem {
   slug: string;
   num: string;
   title: string;
+  bestFor: 'Businesses' | 'Founders & Individuals' | 'Businesses & Founders';
   short: string;
   description: string;
   scenario: string;
@@ -101,6 +102,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'web-ecommerce',
     num: '01',
     title: 'Web Development & E-Commerce',
+    bestFor: 'Businesses & Founders',
     short: 'Clear, fast websites, boutique storefronts, and pharmacy portals designed for real customers—not just design awards.',
     description:
       'Your website should feel like walking into your space on a good day: calm, clear, and easy to buy from or book with. Whether it is a local boutique store or a multi-region e-commerce shop, we build sites your team can actually manage.',
@@ -114,6 +116,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'custom-software-erp',
     num: '02',
     title: 'Custom Software & ERP',
+    bestFor: 'Businesses',
     short: 'Replace fragile spreadsheets and workarounds with internal tools and ERPs built around your daily routine.',
     description:
       'Most growing businesses end up stitching five spreadsheets together just to track stock, supplier orders, and invoices. We build straightforward web software and modular ERPs that fit the way your team already works.',
@@ -127,6 +130,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'networks-cloud',
     num: '03',
     title: 'Networks, Cloud & Integration',
+    bestFor: 'Businesses',
     short: 'Keep branches connected, separate guest Wi-Fi from POS tills, and stop copying data between apps by hand.',
     description:
       'Good infrastructure is invisible—card terminals stay online on Saturday morning, branch offices share files securely over VPN, and new orders flow straight from your CRM into Xero without manual re-typing.',
@@ -140,6 +144,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'ai-automation',
     num: '04',
     title: 'AI & Business Automation',
+    bestFor: 'Businesses & Founders',
     short: 'Practical automation for inbox triage, supplier PDFs, and team search—always with human review in the loop.',
     description:
       'We do not bolt AI onto everything for show. We look for the repetitive admin eating up two hours of your morning—like sorting enquiries or keying invoice lines—and build quiet automations that people verify.',
@@ -153,6 +158,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'it-consulting',
     num: '05',
     title: 'IT & Technology Consulting',
+    bestFor: 'Businesses & Founders',
     short: 'Plain-spoken second opinions, stack audits, and honest advice on whether to buy off-the-shelf or build custom.',
     description:
       'Sometimes the best technical advice is telling you not to build custom software yet. We review your current subscriptions, security basics, and bottlenecks, then lay out a realistic plan in everyday English.',
@@ -166,6 +172,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'remote-managed',
     num: '06',
     title: 'Remote Tasks & Managed Services',
+    bestFor: 'Businesses & Founders',
     short: 'Need a bug fixed this week, a quick integration, or steady hands watching your site? We handle small tasks too.',
     description:
       'Not everything needs a six-month contract. Many clients first meet us on Fiverr or Upwork for a single stubborn task, and stay with us for calm monthly maintenance and steady improvements.',
