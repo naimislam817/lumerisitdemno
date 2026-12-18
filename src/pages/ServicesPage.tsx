@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { SERVICES, type EngagementType } from '../data/agency';
-import { EditorialArt } from '../components/EditorialArt';
 import { ScopeEstimator } from '../components/ScopeEstimator';
 
 const FILTERS: ('All' | EngagementType)[] = [
@@ -77,8 +76,19 @@ export default function ServicesPage() {
                 <h2 className="font-display text-3xl sm:text-4xl text-charcoal leading-tight">
                   {s.title}
                 </h2>
-                <div className="aspect-[16/9] border border-outline overflow-hidden mt-1">
-                  <EditorialArt variant={s.art} />
+                <div className="relative aspect-[4/3] rounded-[18px] border border-outline overflow-hidden mt-1 bg-ivory">
+                  <img
+                    src={s.image}
+                    alt={s.imageAlt}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className={`w-full h-full object-cover ${s.objectPosition}`}
+                  />
+                  <span className="absolute bottom-3 right-3 font-mono text-[10px] text-ivory bg-charcoal/70 px-2.5 py-0.5 rounded-full">
+                    {s.visualStatus}
+                  </span>
                 </div>
               </div>
 

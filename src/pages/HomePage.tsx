@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, ChevronDown, Plus } from 'lucide-react';
+import { ArrowRight, ExternalLink, Plus } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { ParallaxImage } from '../components/ParallaxImage';
 import { EditorialArt } from '../components/EditorialArt';
@@ -227,170 +227,209 @@ export default function HomePage() {
         </section>
       </Reveal>
 
-      {/* SECTION 3 — SERVICES (Mobile inline accordion + Desktop sticky split index) */}
+      {/* SECTION 3 — CAPABILITIES (6 Image-Led Editorial Cards + Interactive Practice Panel) */}
       <Reveal>
-        <section className="bg-ivory border-b border-outline py-16 sm:py-20 lg:py-28">
-          <div className="max-w-7xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Desktop Sticky Manifesto + Active Dossier */}
-            <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-5">
-              <div>
+        <section id="capabilities" className="bg-ivory border-b border-outline py-16 sm:py-20 lg:py-28 scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-10 lg:gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end pb-8 border-b border-outline">
+              <div className="lg:col-span-7">
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
                   Capabilities
                 </span>
                 <h2 className="font-display text-3xl sm:text-5xl text-charcoal mt-2 leading-[1.06]">
                   Six practices.<br />Built to integrate.
                 </h2>
-                <p className="text-sm text-on-surface-variant mt-3 lg:hidden">
-                  Tap any practice below to view real-world scenarios, deliverables, and start a brief.
-                </p>
               </div>
-
-              <div key={activeService.slug} className="hidden lg:flex panel-fade border-t border-outline pt-6 flex-col gap-4">
-                <div className="aspect-[16/9] border border-outline overflow-hidden">
-                  <EditorialArt variant={activeService.art} />
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-clay-ink">PRACTICE {activeService.num}</span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] px-2 py-0.5 border border-outline bg-ivory text-on-surface-variant">
-                      {activeService.bestFor}
-                    </span>
-                    <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-medium">
-                      {activeService.engagement}
-                    </span>
-                  </div>
-                </div>
-                <p className="text-sm text-on-surface-variant leading-relaxed">
-                  {activeService.description}
+              <div className="lg:col-span-5 flex flex-col gap-3 lg:items-end">
+                <p className="text-sm sm:text-base text-on-surface-variant lg:text-right leading-relaxed">
+                  Select any practice card to inspect deliverables, technologies, and real-world scenarios—or open the full practice page.
                 </p>
-                <p className="text-xs text-charcoal bg-mist/70 border-l-2 border-clay px-3 py-2">
-                  <strong className="font-semibold">When teams call us:</strong> {activeService.scenario}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {activeService.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-mono text-[11px] px-2 py-0.5 bg-mist text-charcoal"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-5 pt-1">
-                  <Link
-                    to={`/contact?tier=${encodeURIComponent(activeService.engagement)}&service=${encodeURIComponent(activeService.title)}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-forest border-b border-forest pb-0.5 hover:text-clay hover:border-clay"
-                  >
-                    <span>Start With This Practice</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <Link
-                    to="/services"
-                    className="text-sm font-medium text-on-surface-variant hover:text-charcoal"
-                  >
-                    All Services →
-                  </Link>
-                </div>
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-2 min-h-[40px] text-sm font-semibold text-forest border-b border-forest hover:text-clay hover:border-clay w-fit"
+                >
+                  <span>Explore All Services</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
             </div>
 
-            {/* Interactive Index (Mobile expands inline, Desktop links + previews) */}
-            <div className="lg:col-span-7 border-t border-outline divide-y divide-outline">
+            {/* 6 Independent Image-Led Service Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
               {SERVICES.map((s, idx) => {
                 const isActive = idx === activeServiceIdx;
                 return (
-                  <div
+                  <article
                     key={s.slug}
-                    onMouseEnter={() => setActiveServiceIdx(idx)}
-                    className={`transition-colors ${
-                      isActive ? 'bg-mist/55' : 'hover:bg-mist/30'
+                    className={`group rounded-[18px] bg-surface border transition-all duration-300 flex flex-col justify-between overflow-hidden ${
+                      isActive
+                        ? 'border-forest ring-1 ring-forest/20 shadow-md'
+                        : 'border-outline hover:border-forest/60 hover:shadow-sm'
                     }`}
                   >
-                    {/* Desktop row */}
-                    <Link
-                      to={`/services#${s.slug}`}
-                      onFocus={() => setActiveServiceIdx(idx)}
-                      className="hidden lg:flex group py-7 px-4 items-start justify-between gap-6"
+                    <button
+                      type="button"
+                      onClick={() => setActiveServiceIdx(idx)}
+                      aria-pressed={isActive}
+                      aria-controls="capabilities-detail"
+                      className="text-left flex-1 flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-clay"
                     >
-                      <div className="flex items-start gap-7">
-                        <span
-                          className={`font-mono text-xs pt-2 transition-colors ${
-                            isActive ? 'text-clay-ink font-semibold' : 'text-on-surface-variant'
-                          }`}
-                        >
-                          {s.num}
-                        </span>
-                        <div>
-                          <h3 className="font-display text-3xl text-charcoal group-hover:text-forest transition-colors">
-                            {s.title}
-                          </h3>
-                          <p className="text-sm text-on-surface-variant mt-2 max-w-lg leading-relaxed">
-                            {s.short}
-                          </p>
+                      <div className="relative w-full aspect-[4/3] overflow-hidden bg-mist">
+                        <img
+                          src={s.image}
+                          alt={s.imageAlt}
+                          width={800}
+                          height={600}
+                          loading="lazy"
+                          decoding="async"
+                          className={`w-full h-full object-cover ${s.objectPosition} transition-transform duration-700 ease-out group-hover:scale-[1.035]`}
+                        />
+                        <div
+                          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-charcoal/70 via-charcoal/20 to-transparent pointer-events-none"
+                          aria-hidden="true"
+                        />
+                        <div className="absolute inset-x-4 bottom-3.5 flex items-center justify-between gap-2">
+                          <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-ivory bg-forest/85 px-2.5 py-1 rounded-full">
+                            Practice {s.num}
+                          </span>
+                          <span className="font-mono text-[10px] text-ivory/95 bg-charcoal/65 px-2 py-0.5 rounded-full">
+                            {s.visualStatus}
+                          </span>
                         </div>
                       </div>
-                      <ArrowRight className="w-5 h-5 text-on-surface-variant group-hover:text-forest shrink-0 mt-2 transition-transform group-hover:translate-x-1" />
-                    </Link>
 
-                    {/* Mobile / Tablet expandable row */}
-                    <div className="lg:hidden">
+                      <div className="p-6 flex flex-col gap-2.5 flex-1">
+                        <h3 className="font-display text-2xl text-charcoal group-hover:text-forest transition-colors leading-snug">
+                          {s.title}
+                        </h3>
+                        <p className="text-sm text-on-surface-variant leading-relaxed">
+                          {s.short}
+                        </p>
+                      </div>
+                    </button>
+
+                    <div className="px-6 pb-5 pt-3 border-t border-outline/70 flex items-center justify-between gap-3">
                       <button
                         type="button"
                         onClick={() => setActiveServiceIdx(idx)}
-                        aria-expanded={isActive}
-                        className="w-full py-5 px-2 flex items-start justify-between gap-4 text-left cursor-pointer"
+                        className={`inline-flex items-center gap-1.5 min-h-[40px] text-xs font-semibold transition-colors cursor-pointer ${
+                          isActive ? 'text-forest' : 'text-on-surface-variant hover:text-forest'
+                        }`}
                       >
-                        <div className="flex items-start gap-3.5">
-                          <span className="font-mono text-xs text-clay-ink pt-1.5">{s.num}</span>
-                          <div>
-                            <h3 className="font-display text-2xl text-charcoal">{s.title}</h3>
-                            <p className="text-sm text-on-surface-variant mt-1 leading-relaxed">
-                              {s.short}
-                            </p>
-                          </div>
-                        </div>
-                        <ChevronDown
-                          className={`w-5 h-5 text-on-surface-variant shrink-0 mt-1.5 transition-transform ${
-                            isActive ? 'rotate-180 text-forest' : ''
-                          }`}
-                        />
+                        <span>{isActive ? 'Selected Below' : 'Inspect Practice'}</span>
+                        <ArrowRight className={`w-3.5 h-3.5 transition-transform ${isActive ? 'translate-x-0.5 text-clay-ink' : 'group-hover:translate-x-0.5'}`} />
                       </button>
 
-                      {isActive && (
-                        <div className="panel-fade px-2 pb-6 pl-9 flex flex-col gap-3">
-                          <div className="flex flex-wrap gap-2">
-                            <span className="font-mono text-[10px] px-2 py-0.5 border border-outline bg-ivory text-on-surface-variant">
-                              {s.bestFor}
-                            </span>
-                            <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-medium">
-                              {s.engagement}
-                            </span>
-                          </div>
-                          <p className="text-sm text-charcoal leading-relaxed">{s.description}</p>
-                          <p className="text-xs text-charcoal bg-ivory border-l-2 border-clay px-3 py-2">
-                            <strong>When teams call us:</strong> {s.scenario}
-                          </p>
-                          <div className="flex flex-wrap gap-3 pt-1">
-                            <Link
-                              to={`/contact?tier=${encodeURIComponent(s.engagement)}&service=${encodeURIComponent(s.title)}`}
-                              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-sm bg-forest text-white text-xs font-semibold"
-                            >
-                              <span>Start With This Practice</span>
-                              <ArrowRight className="w-3.5 h-3.5 text-lime" />
-                            </Link>
-                            <Link
-                              to={`/services#${s.slug}`}
-                              className="inline-flex items-center px-3 py-2.5 min-h-[44px] text-xs font-semibold text-forest underline"
-                            >
-                              Full Deliverables
-                            </Link>
-                          </div>
-                        </div>
-                      )}
+                      <Link
+                        to={`/services#${s.slug}`}
+                        className="inline-flex items-center min-h-[40px] font-mono text-[11px] uppercase tracking-wider text-on-surface-variant hover:text-forest underline underline-offset-4"
+                      >
+                        Full Page
+                      </Link>
                     </div>
-                  </div>
+                  </article>
                 );
               })}
+            </div>
+
+            {/* Interactive Selected Practice Spotlight */}
+            <div
+              id="capabilities-detail"
+              key={activeService.slug}
+              className="panel-fade rounded-[20px] bg-mist border border-outline p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+            >
+              <div className="lg:col-span-6 flex flex-col gap-4">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="font-mono text-xs uppercase tracking-widest text-clay-ink">
+                    Practice {activeService.num}
+                  </span>
+                  <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-surface border border-outline text-on-surface-variant">
+                    {activeService.bestFor}
+                  </span>
+                  <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-medium">
+                    {activeService.engagement}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-2xl sm:text-4xl text-charcoal leading-tight">
+                  {activeService.title}
+                </h3>
+
+                <p className="text-sm sm:text-base text-charcoal leading-relaxed">
+                  {activeService.description}
+                </p>
+
+                <p className="text-xs sm:text-sm text-charcoal bg-surface border-l-2 border-clay px-4 py-3 rounded-r-sm">
+                  <strong className="font-semibold">When teams call us:</strong> {activeService.scenario}
+                </p>
+
+                {activeService.liveReferences && activeService.liveReferences.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant mr-1">
+                      Live Public Work:
+                    </span>
+                    {activeService.liveReferences.map((ref) => (
+                      <a
+                        key={ref.url}
+                        href={ref.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-outline text-xs font-medium text-forest hover:border-forest"
+                      >
+                        <span>{ref.label}</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="lg:col-span-6 flex flex-col gap-5 lg:border-l lg:border-outline lg:pl-8">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-3">
+                    Typical Deliverables
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {activeService.deliverables.map((d) => (
+                      <li key={d} className="text-sm text-charcoal bg-surface border border-outline/80 px-3.5 py-2.5 rounded-sm">
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-2">
+                    Core Technologies
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeService.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono text-[11px] px-2.5 py-1 bg-surface border border-outline text-charcoal rounded-sm"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2">
+                  <Link
+                    to={`/contact?tier=${encodeURIComponent(activeService.engagement)}&service=${encodeURIComponent(activeService.title)}`}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep transition-colors"
+                  >
+                    <span>Start With This Practice</span>
+                    <ArrowRight className="w-4 h-4 text-lime" />
+                  </Link>
+                  <Link
+                    to={`/services#${activeService.slug}`}
+                    className="inline-flex items-center justify-center px-4 py-3 min-h-[44px] text-sm font-semibold text-forest hover:underline"
+                  >
+                    Open Full Practice Details →
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>

@@ -26,6 +26,11 @@ export interface ServiceItem {
   scenario: string;
   engagement: EngagementType;
   art: ArtVariant;
+  image: string;
+  imageAlt: string;
+  objectPosition: string;
+  visualStatus: 'Conceptual Visual';
+  liveReferences?: { label: string; url: string }[];
   deliverables: string[];
   stack: string[];
 }
@@ -109,6 +114,14 @@ export const SERVICES: ServiceItem[] = [
     scenario: 'A retail owner tired of apologising when an item sells in-store and online at the same time.',
     engagement: 'End-to-End Build',
     art: 'web',
+    image: '/images/lumeris-services/01-web-development-ecommerce.jpg',
+    imageAlt: 'Conceptual visual of a curated boutique e-commerce storefront displayed on a laptop',
+    objectPosition: 'object-[55%_42%]',
+    visualStatus: 'Conceptual Visual',
+    liveReferences: [
+      { label: 'Link My Ride', url: 'https://link-my-ride-izsh.vercel.app/' },
+      { label: 'Connecting Dots', url: 'https://connectingdots.dev/' },
+    ],
     deliverables: ['Custom responsive web design', 'Shopify & bespoke storefronts', 'Accessible booking & checkout flows', 'Speed & technical SEO clean-up'],
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Shopify / Stripe'],
   },
@@ -123,6 +136,10 @@ export const SERVICES: ServiceItem[] = [
     scenario: 'A warehouse manager reconciling stock across three tabs every Friday afternoon.',
     engagement: 'End-to-End Build',
     art: 'erp',
+    image: '/images/lumeris-services/02-custom-software-erp.jpg',
+    imageAlt: 'Conceptual visual of an operations and analytics dashboard on a studio monitor',
+    objectPosition: 'object-[50%_45%]',
+    visualStatus: 'Conceptual Visual',
     deliverables: ['Inventory & supplier order systems', 'Staff & client portals', 'Invoicing & approval workflows', 'Clean reporting views'],
     stack: ['React', 'Node.js', 'PostgreSQL', 'REST / GraphQL'],
   },
@@ -137,6 +154,10 @@ export const SERVICES: ServiceItem[] = [
     scenario: 'A multi-site business whose till network slows down whenever guests stream video.',
     engagement: 'Advisory & Audit',
     art: 'networks',
+    image: '/images/lumeris-services/03-networks-cloud-integration.jpg',
+    imageAlt: 'Conceptual visual of structured Ethernet cabling and enterprise network switching hardware',
+    objectPosition: 'object-[50%_50%]',
+    visualStatus: 'Conceptual Visual',
     deliverables: ['Branch & office network design', 'Encrypted site-to-site VPN & VLANs', 'CRM-to-accounting API sync', 'Cloud hosting & backup posture'],
     stack: ['AWS / Azure', 'WireGuard / VLAN', 'Docker', 'Xero / HubSpot APIs'],
   },
@@ -151,6 +172,10 @@ export const SERVICES: ServiceItem[] = [
     scenario: 'An operations lead spending Mondays manually re-typing supplier PDFs into inventory.',
     engagement: 'Focused Remote Task',
     art: 'automation',
+    image: '/images/lumeris-services/04-ai-business-automation.jpg',
+    imageAlt: 'Conceptual visual of a connected node-based workflow automation interface on a laptop',
+    objectPosition: 'object-[54%_42%]',
+    visualStatus: 'Conceptual Visual',
     deliverables: ['Enquiry routing & intake helpers', 'Document & invoice extraction', 'Internal knowledge search', 'Human sign-off checkpoints'],
     stack: ['TypeScript', 'LLM APIs', 'Webhooks', 'Workflow Workers'],
   },
@@ -165,6 +190,10 @@ export const SERVICES: ServiceItem[] = [
     scenario: 'A founder unsure whether to patch an aging platform or start fresh cleanly.',
     engagement: 'Advisory & Audit',
     art: 'consulting',
+    image: '/images/lumeris-services/05-it-technology-consulting.jpg',
+    imageAlt: 'Conceptual visual of cloud topology and database architecture planning on a desktop display',
+    objectPosition: 'object-[50%_40%]',
+    visualStatus: 'Conceptual Visual',
     deliverables: ['Stack & subscription review', 'Clear written Statement of Work', 'Build-vs-buy assessment', 'Ongoing technical sounding board'],
     stack: ['Systems Architecture', 'APP Privacy Alignment', 'SOW Governance', 'Roadmapping'],
   },
@@ -179,6 +208,10 @@ export const SERVICES: ServiceItem[] = [
     scenario: 'A business owner who needs a broken checkout webhook fixed before Monday trade.',
     engagement: 'Ongoing Partnership',
     art: 'managed',
+    image: '/images/lumeris-services/06-remote-managed-services.jpg',
+    imageAlt: 'Conceptual visual of project boards and monitoring views across laptop and tablet screens',
+    objectPosition: 'object-[50%_45%]',
+    visualStatus: 'Conceptual Visual',
     deliverables: ['Targeted remote task fixes', 'Fiverr & Upwork milestone sprints', 'Updates, backups & security care', 'Iterative feature additions'],
     stack: ['Git / CI/CD', 'Cloudflare / Vercel', 'Monitoring', 'Direct Support'],
   },
