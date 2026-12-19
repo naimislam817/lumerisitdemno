@@ -20,7 +20,8 @@ const ITEMS: CommandItem[] = [
   { label: 'Services — A to Z IT & Remote Tasks', group: 'Pages', to: '/services', keywords: 'services tasks fiverr upwork' },
   { label: 'Industries — Boutique, Pharmacy, Retail & ERP', group: 'Pages', to: '/industries', keywords: 'industries boutique pharmacy retail' },
   { label: 'Our Work — Interactive Case Studies', group: 'Pages', to: '/work', keywords: 'portfolio projects demos' },
-  { label: 'About & Delivery Process', group: 'Pages', to: '/about', keywords: 'about process governance australia' },
+  { label: 'About & Process', group: 'Pages', to: '/about', keywords: 'about process governance story' },
+  { label: 'Partnerships & Investors — Company Briefing', group: 'Pages', to: '/partnerships', keywords: 'partners investors company roadmap traction' },
   { label: 'Start a Project / Submit Brief', group: 'Pages', to: '/contact', keywords: 'contact quote brief hire' },
   ...SERVICES.map((s) => ({
     label: s.title,

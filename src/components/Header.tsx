@@ -142,6 +142,9 @@ export function Header({ onOpenCommand }: HeaderProps) {
           <NavLink to="/about" className={navLinkClass}>
             About
           </NavLink>
+          <NavLink to="/partnerships" className={navLinkClass}>
+            Partnerships
+          </NavLink>
           <NavLink to="/contact" className={navLinkClass}>
             Contact
           </NavLink>
@@ -195,6 +198,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
             ['/industries', 'Industries'],
             ['/work', 'Our Work'],
             ['/about', 'About'],
+            ['/partnerships', 'Partnerships & Investors'],
             ['/contact', 'Contact'],
           ].map(([to, label]) => (
             <NavLink

@@ -17,7 +17,7 @@ export function Footer({ onOpenStudio }: FooterProps) {
           </Link>
           <p className="font-display text-lg text-ivory">{BRAND.tagline}</p>
           <p className="text-sm text-sage max-w-xs leading-relaxed">
-            Australian-based, remote-first technology and digital solutions studio. {BRAND.subTagline}
+            A human-centred technology and digital product studio. {BRAND.subTagline}
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             {BRAND.channels.map((ch) => (
@@ -69,6 +69,7 @@ export function Footer({ onOpenStudio }: FooterProps) {
             ['/', 'Home'],
             ['/work', 'Our Work'],
             ['/about', 'About & Process'],
+            ['/partnerships', 'Partnerships & Investors'],
             ['/contact', 'Start a Conversation'],
           ].map(([to, label]) => (
             <Link key={to} to={to} className="text-sm text-sage hover:text-lime transition-colors">
@@ -112,7 +113,10 @@ export function Footer({ onOpenStudio }: FooterProps) {
             <p>© {new Date().getFullYear()} {BRAND.name} ({BRAND.domain}). All rights reserved.</p>
             <div className="flex items-center gap-5">
               <Link to="/about#governance" className="hover:text-lime">
-                Australian Privacy Principles
+                Data &amp; Handover Standards
+              </Link>
+              <Link to="/partnerships" className="hover:text-lime">
+                Partnerships
               </Link>
               <Link to="/contact" className="hover:text-lime">
                 Engagement Terms

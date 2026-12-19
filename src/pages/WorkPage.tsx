@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/agency';
 import { EditorialArt } from '../components/EditorialArt';
 import { ParallaxImage } from '../components/ParallaxImage';
 
 const CATEGORIES = [
   'All',
+  'E-Commerce',
+  'Web Platform',
   'Boutique & Retail',
   'Pharmacy & Healthcare',
-  'E-Commerce',
-  'ERP & Software',
   'Networks & Cloud',
   'Automation',
 ] as const;
@@ -51,13 +51,13 @@ export default function WorkPage() {
       <section className="bg-ivory border-b border-outline py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-5">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
-            Demonstration Portfolio
+            Selected Work &amp; Showcases
           </span>
           <h1 className="font-display text-[38px] sm:text-6xl leading-[1.06] text-charcoal max-w-4xl">
-            Architectural showcases across<br />web, ERP, and networks.
+            Live websites alongside architectural demonstrations.
           </h1>
           <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
-            Every entry below is explicitly marked as a <strong className="text-charcoal">Demonstration Project</strong> illustrating our architecture and UX craft—distinct from completed client engagements.
+            We clearly separate <strong className="text-charcoal">Live Completed Projects</strong> from conceptual <strong className="text-charcoal">Demonstration Projects</strong>—with zero invented metrics or client testimonials.
           </p>
           <div className="flex flex-wrap gap-2 pt-2">
             {CATEGORIES.map((c) => (
@@ -86,7 +86,7 @@ export default function WorkPage() {
               className="group py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
             >
               <div
-                className={`border border-outline aspect-[16/10] bg-ivory ${
+                className={`border border-outline aspect-[16/10] bg-ivory overflow-hidden ${
                   idx % 2 === 0 ? 'lg:col-span-6' : 'lg:col-span-6 lg:order-2'
                 }`}
               >
@@ -102,11 +102,17 @@ export default function WorkPage() {
                   idx % 2 === 0 ? 'lg:col-span-6' : 'lg:col-span-6 lg:order-1'
                 }`}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">
-                    {proj.category}
+                    {proj.industry}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-mono text-[10px] font-semibold">
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold ${
+                      proj.status === 'Live Completed Project'
+                        ? 'bg-forest text-ivory'
+                        : 'bg-lime text-charcoal'
+                    }`}
+                  >
                     {proj.status}
                   </span>
                 </div>
@@ -115,10 +121,10 @@ export default function WorkPage() {
                 </h2>
                 <div className="border-t border-outline pt-4 flex flex-col gap-2.5 text-sm text-on-surface-variant">
                   <p>
-                    <strong className="text-charcoal font-semibold">Challenge:</strong> {proj.challenge}
+                    <strong className="text-charcoal font-semibold">Business problem:</strong> {proj.challenge}
                   </p>
                   <p>
-                    <strong className="text-charcoal font-semibold">Proposed Solution:</strong> {proj.solution}
+                    <strong className="text-charcoal font-semibold">Solution delivered:</strong> {proj.solution}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-1.5 pt-1">
@@ -131,15 +137,26 @@ export default function WorkPage() {
                     </span>
                   ))}
                 </div>
-                <div className="pt-2">
+                <div className="flex flex-wrap items-center gap-5 pt-2">
                   <button
                     type="button"
                     onClick={() => openProject(proj)}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-forest border-b border-forest pb-0.5 hover:text-clay hover:border-clay cursor-pointer"
                   >
-                    <span>Inspect Architecture Blueprint</span>
+                    <span>View Case Study</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
+                  {proj.liveUrl && (
+                    <a
+                      href={proj.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal hover:text-forest"
+                    >
+                      <span>Visit Live Website</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
@@ -170,8 +187,14 @@ export default function WorkPage() {
             <div className="p-6 sm:p-8 flex flex-col gap-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-lime text-charcoal font-mono text-[10px] font-semibold">
-                    {activeProject.category} · {activeProject.status}
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold ${
+                      activeProject.status === 'Live Completed Project'
+                        ? 'bg-forest text-ivory'
+                        : 'bg-lime text-charcoal'
+                    }`}
+                  >
+                    {activeProject.industry} · {activeProject.status}
                   </span>
                   <h2 className="font-display text-2xl sm:text-3xl text-charcoal mt-2">
                     {activeProject.title}
@@ -197,7 +220,7 @@ export default function WorkPage() {
                       modalView === tab ? 'bg-forest text-white' : 'text-on-surface-variant hover:text-charcoal'
                     }`}
                   >
-                    {tab === 'brief' ? 'Scenario Brief' : 'Architecture View'}
+                    {tab === 'brief' ? 'Problem & Solution' : 'Main Features'}
                   </button>
                 ))}
               </div>
@@ -205,16 +228,16 @@ export default function WorkPage() {
               {modalView === 'brief' ? (
                 <div key="brief" className="panel-fade grid grid-cols-1 gap-3 text-sm text-on-surface-variant bg-ivory p-4 border border-outline">
                   <p>
-                    <strong className="text-charcoal">Challenge:</strong> {activeProject.challenge}
+                    <strong className="text-charcoal">Business Problem:</strong> {activeProject.challenge}
                   </p>
                   <p>
-                    <strong className="text-charcoal">Proposed Solution:</strong> {activeProject.solution}
+                    <strong className="text-charcoal">Solution Delivered:</strong> {activeProject.solution}
                   </p>
                 </div>
               ) : (
                 <div key="diagram" className="panel-fade">
                   <h3 className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-2">
-                    Key Architectural Features
+                    Main Features
                   </h3>
                   <ul className="flex flex-col gap-2">
                     {activeProject.features.map((f) => (
@@ -237,13 +260,26 @@ export default function WorkPage() {
                     </span>
                   ))}
                 </div>
-                <Link
-                  to={`/contact?service=${encodeURIComponent(activeProject.title)}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep"
-                >
-                  <span>Discuss Similar Build</span>
-                  <ArrowRight className="w-4 h-4 text-lime" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-3">
+                  {activeProject.liveUrl && (
+                    <a
+                      href={activeProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-sm border border-forest text-forest text-sm font-semibold hover:bg-mist"
+                    >
+                      <span>Live Site</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  <Link
+                    to={`/contact?service=${encodeURIComponent(activeProject.title)}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep"
+                  >
+                    <span>Discuss Similar Build</span>
+                    <ArrowRight className="w-4 h-4 text-lime" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
