@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { BRAND, PROJECTS } from '../data/agency';
 
-const LIVE_PROJECTS = PROJECTS.filter((p) => p.status === 'Live Completed Project');
+const DEMO_PROJECTS = PROJECTS;
 
 export default function PartnershipsPage() {
   return (
@@ -104,32 +104,28 @@ export default function PartnershipsPage() {
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div>
               <span className="font-mono text-xs uppercase tracking-wider text-clay-ink">
-                07 · Verified Public Shipments
+                07 · Architectural Demonstrations
               </span>
-              <h2 className="font-display text-3xl text-charcoal mt-1">Publicly Live References</h2>
+              <h2 className="font-display text-3xl text-charcoal mt-1">Capability Blueprints</h2>
               <p className="text-sm text-on-surface-variant mt-1">
-                Only verifiable live URLs are listed below; financial traction and client counts are intentionally omitted here until formal partner briefing.
+                As a newly launched operating studio, our reference implementations are published as Demonstration Projects—financial traction and client counts are omitted until formal partner briefing.
               </p>
             </div>
 
             <div className="divide-y divide-outline border-y border-outline bg-surface px-5">
-              {LIVE_PROJECTS.map((p) => (
+              {DEMO_PROJECTS.map((p) => (
                 <div key={p.id} className="py-4 flex items-center justify-between gap-4">
                   <div>
                     <p className="font-title text-base font-bold text-charcoal">{p.title}</p>
                     <p className="text-xs text-on-surface-variant">{p.industry} · {p.status}</p>
                   </div>
-                  {p.liveUrl && (
-                    <a
-                      href={p.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:underline shrink-0"
-                    >
-                      <span>Visit</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  )}
+                  <Link
+                    to={`/work?project=${p.id}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:underline shrink-0"
+                  >
+                    <span>Inspect</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               ))}
             </div>

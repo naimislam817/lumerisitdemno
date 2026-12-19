@@ -16,7 +16,7 @@ export type ArtVariant =
   | 'boutique'
   | 'pharmacy';
 
-export type ProjectStatus = 'Live Completed Project' | 'Demonstration Project';
+export type ProjectStatus = 'Demonstration Project';
 
 export interface ServiceItem {
   slug: string;
@@ -32,7 +32,6 @@ export interface ServiceItem {
   imageAlt: string;
   objectPosition: string;
   visualStatus: 'Conceptual Visual';
-  liveReferences?: { label: string; url: string }[];
   deliverables: string[];
   stack: string[];
 }
@@ -131,10 +130,6 @@ export const SERVICES: ServiceItem[] = [
     imageAlt: 'Conceptual studio visual of a minimalist e-commerce storefront displayed on a laptop',
     objectPosition: 'object-[55%_42%]',
     visualStatus: 'Conceptual Visual',
-    liveReferences: [
-      { label: 'Link My Ride', url: 'https://link-my-ride-izsh.vercel.app/' },
-      { label: 'Connecting Dots', url: 'https://connectingdots.dev/' },
-    ],
     deliverables: ['Custom responsive web design', 'Shopify & bespoke storefronts', 'Booking & checkout flows', 'Speed & technical SEO clean-up'],
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Shopify / Stripe'],
   },
@@ -298,48 +293,6 @@ export const INDUSTRIES: IndustryItem[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
-  {
-    id: 'link-my-ride',
-    title: 'Link My Ride',
-    industry: 'Automotive E-Commerce',
-    category: 'E-Commerce',
-    status: 'Live Completed Project',
-    summary: 'Live e-commerce storefront for motorcycle communicators, dashcams, and automotive accessories.',
-    challenge: 'Specialty automotive riders need clear product specifications, compatibility clarity, and a fast mobile buying flow.',
-    solution: 'Built a responsive product storefront focused on clean category discovery, structured accessory listings, and mobile performance.',
-    features: ['Category-based accessory storefront', 'Mobile-first product browsing', 'Fast edge deployment on Vercel'],
-    stack: ['React', 'Tailwind CSS', 'Vercel'],
-    liveUrl: 'https://link-my-ride-izsh.vercel.app/',
-    art: 'web',
-  },
-  {
-    id: 'connecting-dots',
-    title: 'Connecting Dots',
-    industry: 'Digital Platform & Web',
-    category: 'Web Platform',
-    status: 'Live Completed Project',
-    summary: 'Live web application published on connectingdots.dev with clean visual hierarchy and modern front-end delivery.',
-    challenge: 'Present a focused web experience with minimal load overhead and straightforward navigation.',
-    solution: 'Engineered a lightweight, responsive web platform built for fast page rendering and clean typography.',
-    features: ['Lightweight responsive frontend', 'Clean navigation architecture', 'Production web deployment'],
-    stack: ['Modern Web', 'TypeScript', 'Edge Hosting'],
-    liveUrl: 'https://connectingdots.dev/',
-    art: 'consulting',
-  },
-  {
-    id: 'syntrix-it',
-    title: 'Syntrix IT',
-    industry: 'Small Business Technology Studio',
-    category: 'Web Platform',
-    status: 'Live Completed Project',
-    summary: 'Live studio site for full-stack websites, mobile apps, and digital services for small businesses.',
-    challenge: 'Communicate technical services, clean code standards, and honest pricing clearly to small-business buyers.',
-    solution: 'Designed and launched a fast, approachable digital agency presence built around clear service explanations.',
-    features: ['Service architecture overview', 'Small-business focused messaging', 'Direct enquiry pathway'],
-    stack: ['React', 'Tailwind CSS', 'Production Hosting'],
-    liveUrl: 'https://www.syntrixit.com/',
-    art: 'web',
-  },
   {
     id: 'crm-accounting-sync',
     title: 'CRM-to-Accounting Sync Pipeline',
@@ -512,8 +465,8 @@ export const FAQS = [
     a: 'Whichever suits you best. You can initiate milestones via Fiverr or Upwork, or engage us directly through lumerisit.com.au.',
   },
   {
-    q: 'Which projects on this site are live completed work versus demonstrations?',
-    a: 'Every project card is explicitly badged. Live Completed Project entries (such as Link My Ride, Connecting Dots, and Syntrix IT) link to real public sites; Demonstration Project entries and Conceptual Visuals illustrate how we architect systems without claiming fake client outcomes.',
+    q: 'Are the project showcases real client work or architectural demonstrations?',
+    a: 'As a newly launched studio, our showcased architectures are explicitly labelled as Demonstration Projects so you can inspect how we design systems without any fabricated client claims or invented metrics.',
   },
   {
     q: 'How do you use AI responsibly in engineering?',

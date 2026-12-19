@@ -7,8 +7,6 @@ import { ParallaxImage } from '../components/ParallaxImage';
 
 const CATEGORIES = [
   'All',
-  'E-Commerce',
-  'Web Platform',
   'Boutique & Retail',
   'Pharmacy & Healthcare',
   'Networks & Cloud',
@@ -51,13 +49,13 @@ export default function WorkPage() {
       <section className="bg-ivory border-b border-outline py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-5">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
-            Selected Work &amp; Showcases
+            Architectural Demonstrations
           </span>
           <h1 className="font-display text-[38px] sm:text-6xl leading-[1.06] text-charcoal max-w-4xl">
-            Live websites alongside architectural demonstrations.
+            System blueprints across retail, healthcare, networks, and automation.
           </h1>
           <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
-            We clearly separate <strong className="text-charcoal">Live Completed Projects</strong> from conceptual <strong className="text-charcoal">Demonstration Projects</strong>—with zero invented metrics or client testimonials.
+            As an emerging studio, every showcase below is explicitly marked as a <strong className="text-charcoal">Demonstration Project</strong> illustrating our architecture and UX approach—with zero invented client claims or metrics.
           </p>
           <div className="flex flex-wrap gap-2 pt-2">
             {CATEGORIES.map((c) => (
@@ -106,13 +104,7 @@ export default function WorkPage() {
                   <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">
                     {proj.industry}
                   </span>
-                  <span
-                    className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold ${
-                      proj.status === 'Live Completed Project'
-                        ? 'bg-forest text-ivory'
-                        : 'bg-lime text-charcoal'
-                    }`}
-                  >
+                  <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-lime text-charcoal">
                     {proj.status}
                   </span>
                 </div>
@@ -187,13 +179,7 @@ export default function WorkPage() {
             <div className="p-6 sm:p-8 flex flex-col gap-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span
-                    className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold ${
-                      activeProject.status === 'Live Completed Project'
-                        ? 'bg-forest text-ivory'
-                        : 'bg-lime text-charcoal'
-                    }`}
-                  >
+                  <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-lime text-charcoal">
                     {activeProject.industry} · {activeProject.status}
                   </span>
                   <h2 className="font-display text-2xl sm:text-3xl text-charcoal mt-2">
