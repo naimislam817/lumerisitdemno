@@ -143,7 +143,7 @@ export function ThemeCustomizer({ open, onClose }: ThemeCustomizerProps) {
               <div className="flex items-center gap-2">
                 <input
                   type="color"
-                  value={/^#[0-9a-fA-F]{6}$/.test(palette[t.key]) ? palette[t.key] : '#183D35'}
+                  value={/^#[0-9a-fA-F]{6}$/.test(palette[t.key]) ? palette[t.key] : '#0B1324'}
                   onChange={(e) => updateColor(t.key, e.target.value)}
                   className="w-7 h-7 rounded border border-outline cursor-pointer bg-transparent shrink-0"
                 />

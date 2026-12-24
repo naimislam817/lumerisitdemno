@@ -4,6 +4,8 @@ import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/agency';
 import { EditorialArt } from '../components/EditorialArt';
 import { ParallaxImage } from '../components/ParallaxImage';
+import { PageHeroBanner } from '../components/MotionPrimitives';
+import { Reveal } from '../components/Reveal';
 
 const CATEGORIES = [
   'All',
@@ -46,129 +48,128 @@ export default function WorkPage() {
 
   return (
     <>
-      <section className="bg-ivory border-b border-outline py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-5 lg:px-10 flex flex-col gap-5">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
-            Architectural Demonstrations
-          </span>
-          <h1 className="font-display text-[38px] sm:text-6xl leading-[1.06] text-charcoal max-w-4xl">
-            System blueprints across retail, healthcare, networks, and automation.
-          </h1>
-          <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
-            As an emerging studio, every showcase below is explicitly marked as a <strong className="text-charcoal">Demonstration Project</strong> illustrating our architecture and UX approach—with zero invented client claims or metrics.
-          </p>
-          <div className="flex flex-wrap gap-2 pt-2">
-            {CATEGORIES.map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => setCategory(c)}
-                className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
-                  category === c
-                    ? 'bg-forest text-white border-forest'
-                    : 'bg-ivory text-on-surface-variant border-outline hover:border-forest'
-                }`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
+      <PageHeroBanner
+        eyebrow="Architectural Demonstrations"
+        title={
+          <>
+            System blueprints across retail, healthcare,{' '}
+            <span className="font-serif italic font-normal text-[1.12em] text-gradient-starlight">
+              networks, and AI.
+            </span>
+          </>
+        }
+        description="As an emerging studio, every showcase below is explicitly marked as a Demonstration Project illustrating our architecture and UX approach—with zero invented client claims or metrics."
+      >
+        <div className="flex flex-wrap gap-2">
+          {CATEGORIES.map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCategory(c)}
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                category === c
+                  ? 'bg-gradient-to-r from-[#fff0be] via-[#f5c451] to-[#e5a932] text-[#070d19] border-[#fff0be] shadow-[0_0_20px_rgba(245,196,81,0.35)]'
+                  : 'bg-white/[0.06] text-[#c2d4ef] border-white/15 hover:border-[#f5c451]/55 hover:text-[#fff8eb]'
+              }`}
+            >
+              {c}
+            </button>
+          ))}
         </div>
-      </section>
+      </PageHeroBanner>
 
       <section className="bg-mist py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 divide-y divide-outline border-y border-outline">
           {filtered.map((proj, idx) => (
-            <article
-              key={proj.id}
-              className="group py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
-            >
-              <div
-                className={`border border-outline aspect-[16/10] bg-ivory overflow-hidden ${
-                  idx % 2 === 0 ? 'lg:col-span-6' : 'lg:col-span-6 lg:order-2'
-                }`}
-              >
-                {proj.image ? (
-                  <ParallaxImage src={proj.image} alt={proj.title} intensity={12} />
-                ) : (
-                  <EditorialArt variant={proj.art} className="editorial-photo" />
-                )}
-              </div>
-
-              <div
-                className={`flex flex-col gap-4 ${
-                  idx % 2 === 0 ? 'lg:col-span-6' : 'lg:col-span-6 lg:order-1'
-                }`}
-              >
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">
-                    {proj.industry}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-lime text-charcoal">
-                    {proj.status}
-                  </span>
-                </div>
-                <h2 className="font-display text-3xl sm:text-4xl text-charcoal leading-tight">
-                  {proj.title}
-                </h2>
-                <div className="border-t border-outline pt-4 flex flex-col gap-2.5 text-sm text-on-surface-variant">
-                  <p>
-                    <strong className="text-charcoal font-semibold">Business problem:</strong> {proj.challenge}
-                  </p>
-                  <p>
-                    <strong className="text-charcoal font-semibold">Solution delivered:</strong> {proj.solution}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {proj.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-0.5 bg-ivory border border-outline font-mono text-[11px] text-charcoal"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-5 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => openProject(proj)}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-forest border-b border-forest pb-0.5 hover:text-clay hover:border-clay cursor-pointer"
-                  >
-                    <span>View Case Study</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                  {proj.liveUrl && (
-                    <a
-                      href={proj.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal hover:text-forest"
-                    >
-                      <span>Visit Live Website</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+            <Reveal key={proj.id}>
+              <article className="group py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div
+                  className={`rounded-[22px] border border-[#8fb2e6]/30 aspect-[16/10] bg-forest overflow-hidden shadow-xl ${
+                    idx % 2 === 0 ? 'lg:col-span-6' : 'lg:col-span-6 lg:order-2'
+                  }`}
+                >
+                  {proj.image ? (
+                    <ParallaxImage src={proj.image} alt={proj.title} intensity={12} />
+                  ) : (
+                    <EditorialArt variant={proj.art} className="editorial-photo" />
                   )}
                 </div>
-              </div>
-            </article>
+
+                <div
+                  className={`flex flex-col gap-4 ${
+                    idx % 2 === 0 ? 'lg:col-span-6' : 'lg:col-span-6 lg:order-1'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-sapphire font-medium">
+                      {proj.industry}
+                    </span>
+                    <span className="px-3 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-lime text-[#070d19]">
+                      {proj.status}
+                    </span>
+                  </div>
+                  <h2 className="font-display text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
+                    {proj.title}
+                  </h2>
+                  <div className="border-t border-outline pt-4 flex flex-col gap-2.5 text-sm text-on-surface-variant">
+                    <p>
+                      <strong className="text-charcoal font-semibold">Business problem:</strong> {proj.challenge}
+                    </p>
+                    <p>
+                      <strong className="text-charcoal font-semibold">Solution delivered:</strong> {proj.solution}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {proj.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 rounded-full bg-surface border border-outline font-mono text-[11px] text-charcoal"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-5 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => openProject(proj)}
+                      className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest text-white text-sm font-semibold hover:bg-sapphire transition-colors cursor-pointer"
+                    >
+                      <span>View Case Study</span>
+                      <ArrowRight className="w-4 h-4 text-lime" />
+                    </button>
+                    {proj.liveUrl && (
+                      <a
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal hover:text-sapphire"
+                      >
+                        <span>Visit Live Website</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {activeProject && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#050a14]/70 backdrop-blur-md flex items-center justify-center p-4"
           onClick={closeProject}
           role="dialog"
           aria-modal="true"
           aria-label={activeProject.title}
         >
           <div
-            className="modal-enter w-full max-w-xl max-h-[90vh] overflow-y-auto bg-surface border border-outline shadow-2xl"
+            className="modal-enter w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-[24px] bg-surface border border-outline shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="aspect-[16/7] border-b border-outline bg-ivory">
+            <div className="aspect-[16/7] border-b border-outline bg-forest">
               {modalView === 'brief' && activeProject.image ? (
                 <img src={activeProject.image} alt={activeProject.title} className="w-full h-full object-cover" />
               ) : (
@@ -179,10 +180,10 @@ export default function WorkPage() {
             <div className="p-6 sm:p-8 flex flex-col gap-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-lime text-charcoal">
+                  <span className="px-3 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-lime text-[#070d19]">
                     {activeProject.industry} · {activeProject.status}
                   </span>
-                  <h2 className="font-display text-2xl sm:text-3xl text-charcoal mt-2">
+                  <h2 className="font-display text-2xl sm:text-3xl font-semibold text-charcoal mt-2">
                     {activeProject.title}
                   </h2>
                 </div>
@@ -190,20 +191,20 @@ export default function WorkPage() {
                   type="button"
                   onClick={closeProject}
                   aria-label="Close modal"
-                  className="p-1.5 border border-outline text-on-surface-variant hover:text-charcoal cursor-pointer"
+                  className="p-2 rounded-full border border-outline text-on-surface-variant hover:text-charcoal cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="inline-flex border border-outline bg-ivory p-0.5 w-fit">
+              <div className="inline-flex rounded-full border border-outline bg-mist p-1 w-fit">
                 {(['brief', 'diagram'] as const).map((tab) => (
                   <button
                     key={tab}
                     type="button"
                     onClick={() => setModalView(tab)}
-                    className={`px-3 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
-                      modalView === tab ? 'bg-forest text-white' : 'text-on-surface-variant hover:text-charcoal'
+                    className={`px-4 py-1.5 rounded-full font-mono text-[11px] font-medium transition-all cursor-pointer ${
+                      modalView === tab ? 'bg-forest text-white shadow-xs' : 'text-on-surface-variant hover:text-charcoal'
                     }`}
                   >
                     {tab === 'brief' ? 'Problem & Solution' : 'Main Features'}
@@ -212,7 +213,7 @@ export default function WorkPage() {
               </div>
 
               {modalView === 'brief' ? (
-                <div key="brief" className="panel-fade grid grid-cols-1 gap-3 text-sm text-on-surface-variant bg-ivory p-4 border border-outline">
+                <div key="brief" className="panel-fade grid grid-cols-1 gap-3 text-sm text-on-surface-variant bg-ivory p-4 rounded-xl border border-outline">
                   <p>
                     <strong className="text-charcoal">Business Problem:</strong> {activeProject.challenge}
                   </p>
@@ -222,7 +223,7 @@ export default function WorkPage() {
                 </div>
               ) : (
                 <div key="diagram" className="panel-fade">
-                  <h3 className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mb-2">
+                  <h3 className="font-mono text-[11px] uppercase tracking-wider text-sapphire mb-2">
                     Main Features
                   </h3>
                   <ul className="flex flex-col gap-2">
@@ -240,7 +241,7 @@ export default function WorkPage() {
                   {activeProject.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 bg-mist border border-outline font-mono text-[11px] text-charcoal"
+                      className="px-2.5 py-1 rounded-full bg-mist border border-outline font-mono text-[11px] text-charcoal"
                     >
                       {tech}
                     </span>
@@ -252,7 +253,7 @@ export default function WorkPage() {
                       href={activeProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-sm border border-forest text-forest text-sm font-semibold hover:bg-mist"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-forest text-charcoal text-sm font-semibold hover:bg-mist"
                     >
                       <span>Live Site</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -260,7 +261,7 @@ export default function WorkPage() {
                   )}
                   <Link
                     to={`/contact?service=${encodeURIComponent(activeProject.title)}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep"
+                    className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest text-white text-sm font-semibold hover:bg-sapphire transition-colors"
                   >
                     <span>Discuss Similar Build</span>
                     <ArrowRight className="w-4 h-4 text-lime" />

@@ -48,20 +48,20 @@ export function QuickContactForm() {
 
   if (receipt) {
     return (
-      <div className="panel-fade bg-surface border border-outline rounded-[18px] p-6 sm:p-8 flex flex-col gap-4">
+      <div className="panel-fade bg-surface border border-outline rounded-[22px] p-6 sm:p-8 flex flex-col gap-4 shadow-lg">
         <div className="flex items-center gap-3">
-          <CheckCircle2 className="w-6 h-6 text-forest shrink-0" />
+          <CheckCircle2 className="w-6 h-6 text-sapphire shrink-0" />
           <div>
             <p className="font-mono text-[11px] uppercase tracking-wider text-clay-ink">
               Brief Prepared · Ref {receipt.refId}
             </p>
-            <h3 className="font-display text-2xl sm:text-3xl text-charcoal">Ready to Send</h3>
+            <h3 className="font-display text-2xl sm:text-3xl font-semibold text-charcoal">Ready to Send</h3>
           </div>
         </div>
         <p className="text-sm text-on-surface-variant leading-relaxed">
           Your quick brief is formatted below. Dispatch it via your email app, or copy it to paste into Fiverr, Upwork, or webmail.
         </p>
-        <div className="bg-mist border border-outline p-4 rounded-sm text-xs sm:text-sm flex flex-col gap-1">
+        <div className="bg-mist border border-outline p-4 rounded-xl text-xs sm:text-sm flex flex-col gap-1">
           <p><strong>Need help with:</strong> {receipt.topic}</p>
           <p><strong>Business email:</strong> {receipt.email}</p>
           <p className="pt-1 text-on-surface-variant">{receipt.summary}</p>
@@ -71,7 +71,7 @@ export function QuickContactForm() {
             href={`mailto:${BRAND.email}?subject=${encodeURIComponent(
               `[${receipt.refId}] ${receipt.topic}`,
             )}&body=${encodeURIComponent(`From: ${receipt.email}\n\n${receipt.summary}`)}`}
-            className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep"
+            className="btn-shimmer inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-full bg-forest text-white text-sm font-semibold hover:bg-sapphire transition-colors"
           >
             <Send className="w-4 h-4 text-lime" />
             <span>Open in Email Client</span>
@@ -79,9 +79,9 @@ export function QuickContactForm() {
           <button
             type="button"
             onClick={copyBrief}
-            className="inline-flex items-center gap-2 px-4 py-3 min-h-[44px] rounded-sm border border-outline bg-ivory text-charcoal text-sm font-semibold hover:border-forest cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] rounded-full border border-outline bg-ivory text-charcoal text-sm font-semibold hover:border-sapphire cursor-pointer"
           >
-            {copied ? <Check className="w-4 h-4 text-forest" /> : <Copy className="w-4 h-4" />}
+            {copied ? <Check className="w-4 h-4 text-sapphire" /> : <Copy className="w-4 h-4" />}
             <span>{copied ? 'Copied' : 'Copy Brief'}</span>
           </button>
           <button
@@ -97,9 +97,12 @@ export function QuickContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-surface border border-outline rounded-[18px] p-6 sm:p-8 flex flex-col gap-4">
+    <form
+      onSubmit={handleSubmit}
+      className="bg-surface border border-outline rounded-[22px] p-6 sm:p-8 flex flex-col gap-4 shadow-[0_18px_48px_-24px_rgba(11,19,36,0.16)]"
+    >
       {error && (
-        <p className="p-3 rounded-sm bg-red-50 border border-red-200 text-xs sm:text-sm text-red-900">
+        <p className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-900">
           {error}
         </p>
       )}
@@ -112,7 +115,7 @@ export function QuickContactForm() {
           id="quick-topic"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+          className="w-full min-h-[46px] rounded-xl border border-outline bg-ivory/70 px-3.5 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
         >
           {SERVICES.map((s) => (
             <option key={s.slug} value={s.title}>
@@ -135,7 +138,7 @@ export function QuickContactForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@company.com.au"
-          className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+          className="w-full min-h-[46px] rounded-xl border border-outline bg-ivory/70 px-3.5 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
         />
       </div>
 
@@ -150,21 +153,21 @@ export function QuickContactForm() {
           value={summary}
           onChange={(e) => setSummary(e.target.value)}
           placeholder="Tell us what you are building, fixing, or integrating..."
-          className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+          className="w-full rounded-xl border border-outline bg-ivory/70 px-3.5 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
         />
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-sm bg-forest text-white text-sm font-semibold hover:bg-forest-deep transition-colors cursor-pointer w-full sm:w-auto"
+          className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-forest text-white text-sm font-semibold hover:bg-sapphire transition-colors cursor-pointer w-full sm:w-auto shadow-md"
         >
           <span>Prepare Quick Brief</span>
           <Send className="w-4 h-4 text-lime" />
         </button>
         <a
           href="#project-planner"
-          className="text-xs font-semibold text-forest hover:underline"
+          className="text-xs font-semibold text-sapphire hover:underline"
         >
           Need to specify scope &amp; industry? Use Detailed Planner ↓
         </a>

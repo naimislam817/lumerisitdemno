@@ -17,96 +17,96 @@ export interface PalettePreset {
 }
 
 export const TOKEN_META: { key: keyof BrandPalette; label: string; role: string }[] = [
-  { key: 'forest', label: 'Primary Brand', role: 'Deep anchor, CTAs & dark sections' },
-  { key: 'sage', label: 'Secondary Brand', role: 'Muted copy on dark & subtle borders' },
-  { key: 'ivory', label: 'Main Background', role: 'Primary page canvas' },
-  { key: 'charcoal', label: 'Primary Text', role: 'Body copy & headlines' },
-  { key: 'clay', label: 'Warm Accent', role: 'Highlights, active indicators & mark' },
-  { key: 'lime', label: 'Interactive Highlight', role: 'Badges, active tags & dark CTA' },
-  { key: 'white', label: 'Card Background', role: 'Elevated cards & panels' },
-  { key: 'mist', label: 'Soft Section', role: 'Alternating editorial bands' },
+  { key: 'forest', label: 'Primary Brand', role: 'Midnight navy anchor, CTAs & dark sections' },
+  { key: 'sage', label: 'Logo Steel Blue', role: 'Luminous IT blue, muted text on dark & borders' },
+  { key: 'ivory', label: 'Main Background', role: 'Crisp alabaster page canvas' },
+  { key: 'charcoal', label: 'Primary Text', role: 'High-contrast ink & headlines' },
+  { key: 'clay', label: 'Logo Gold Accent', role: 'Warm gold highlights, beams & active marks' },
+  { key: 'lime', label: 'Starlight Highlight', role: 'Luminous champagne badges & dark CTAs' },
+  { key: 'white', label: 'Card Background', role: 'Elevated cards & glass panels' },
+  { key: 'mist', label: 'Soft Section', role: 'Alternating cool pearl bands' },
 ];
 
 export const PALETTE_PRESETS: PalettePreset[] = [
   {
-    id: 'botanical-intelligence',
-    name: 'Botanical Intelligence',
-    subtitle: 'Default · Forest, sage, ivory, clay & soft lime',
+    id: 'lumeris-starlight',
+    name: 'Lumeris Starlight',
+    subtitle: 'Logo Default · Midnight obsidian, champagne gold & ice steel blue',
     colors: {
-      forest: '#183D35',
-      sage: '#A7B9A5',
-      ivory: '#F6F3EA',
-      charcoal: '#202923',
-      clay: '#C58D70',
-      lime: '#D4E5A5',
+      forest: '#0B1324',
+      sage: '#A3C0E8',
+      ivory: '#F6F7FB',
+      charcoal: '#0B1324',
+      clay: '#D9A032',
+      lime: '#F6D57A',
       white: '#FFFFFF',
-      mist: '#E8EEE7',
+      mist: '#EAEDF6',
     },
   },
   {
-    id: 'oceanic-modern',
-    name: 'Oceanic Modern',
-    subtitle: 'Deep ocean blue, muted aqua, soft white & warm sand',
+    id: 'sapphire-aurora',
+    name: 'Sapphire Aurora',
+    subtitle: 'Royal cobalt, glacier blue, crisp porcelain & radiant amber',
     colors: {
-      forest: '#0F3547',
-      sage: '#8CB4BC',
-      ivory: '#F5F8F9',
-      charcoal: '#16242B',
-      clay: '#C9A47E',
-      lime: '#C9E6E1',
+      forest: '#0D2149',
+      sage: '#8BB8F0',
+      ivory: '#F4F7FC',
+      charcoal: '#0A162D',
+      clay: '#E09F24',
+      lime: '#FBE08B',
       white: '#FFFFFF',
-      mist: '#E6EFF1',
+      mist: '#E5ECF8',
     },
   },
   {
-    id: 'terracotta-organic',
-    name: 'Terracotta Organic',
-    subtitle: 'Earth brown, terracotta, cream, olive & muted peach',
+    id: 'champagne-noir',
+    name: 'Champagne Noir',
+    subtitle: 'Obsidian ink, warm ivory, brushed gold & cool platinum',
     colors: {
-      forest: '#4A2E24',
-      sage: '#8F966D',
-      ivory: '#F8F3EC',
-      charcoal: '#29201D',
-      clay: '#B86548',
-      lime: '#F0CFB8',
+      forest: '#111216',
+      sage: '#B4BCC9',
+      ivory: '#F8F7F3',
+      charcoal: '#101216',
+      clay: '#C8922E',
+      lime: '#F4DC9A',
       white: '#FFFFFF',
-      mist: '#EFE6DC',
+      mist: '#ECEBE5',
     },
   },
   {
-    id: 'midnight-luxury',
-    name: 'Midnight Luxury',
-    subtitle: 'Deep navy, muted lavender, ivory & soft silver',
+    id: 'twilight-horizon',
+    name: 'Twilight Horizon',
+    subtitle: 'Deep indigo, periwinkle glow, pearl white & honey gold',
     colors: {
-      forest: '#161E35',
-      sage: '#A9A4C7',
-      ivory: '#F6F5F9',
-      charcoal: '#191C28',
-      clay: '#C7AE84',
-      lime: '#DCE1EE',
+      forest: '#131736',
+      sage: '#9EB1E6',
+      ivory: '#F5F5FB',
+      charcoal: '#12152E',
+      clay: '#D49A3A',
+      lime: '#F2D68A',
       white: '#FFFFFF',
-      mist: '#EAE9F2',
+      mist: '#E8EAF5',
     },
   },
   {
-    id: 'minimal-monochrome',
-    name: 'Minimal Monochrome',
-    subtitle: 'Charcoal, white, warm grey & muted stone',
+    id: 'arctic-slate',
+    name: 'Arctic Slate',
+    subtitle: 'Graphite slate, steel sky, snow canvas & soft lemon gold',
     colors: {
-      forest: '#1A1C1B',
-      sage: '#9CA19C',
-      ivory: '#F4F4F1',
-      charcoal: '#151716',
-      clay: '#7D776F',
-      lime: '#E1E3DC',
+      forest: '#141D29',
+      sage: '#8FAAC9',
+      ivory: '#F4F7FA',
+      charcoal: '#111924',
+      clay: '#C9983A',
+      lime: '#EFE09D',
       white: '#FFFFFF',
-      mist: '#EAEBE7',
+      mist: '#E6ECF2',
     },
   },
 ];
 
 export const DEFAULT_PALETTE = PALETTE_PRESETS[0].colors;
-export const STORAGE_KEY = 'lumeris-palette-v1';
+export const STORAGE_KEY = 'lumeris-palette-v2';
 
 function hexToRgb(hex: string) {
   const clean = hex.replace('#', '');
@@ -115,7 +115,7 @@ function hexToRgb(hex: string) {
   return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
 }
 
-function darkenHex(hex: string, factor = 0.22): string {
+function darkenHex(hex: string, factor = 0.3): string {
   const rgb = hexToRgb(hex);
   if (!rgb) return hex;
   const toHex = (n: number) => Math.max(0, Math.round(n * (1 - factor))).toString(16).padStart(2, '0');
@@ -132,7 +132,7 @@ function lightenHex(hex: string, amount = 0.08): string {
 export function applyPaletteToDocument(p: BrandPalette) {
   const root = document.documentElement;
   root.style.setProperty('--lumeris-forest', p.forest);
-  root.style.setProperty('--lumeris-forest-deep', darkenHex(p.forest, 0.22));
+  root.style.setProperty('--lumeris-forest-deep', darkenHex(p.forest, 0.38));
   root.style.setProperty('--lumeris-forest-card', lightenHex(p.forest, 0.07));
   root.style.setProperty('--lumeris-sage', p.sage);
   root.style.setProperty('--lumeris-ivory', p.ivory);

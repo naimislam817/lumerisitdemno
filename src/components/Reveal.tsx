@@ -1,12 +1,28 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
+type RevealDirection = 'up' | 'down' | 'left' | 'right' | 'scale';
+
 interface RevealProps {
   children: ReactNode;
   className?: string;
   delayMs?: number;
+  direction?: RevealDirection;
 }
 
-export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
+const HIDDEN_TRANSFORM: Record<RevealDirection, string> = {
+  up: 'translate-y-7',
+  down: '-translate-y-7',
+  left: 'translate-x-7',
+  right: '-translate-x-7',
+  scale: 'scale-[0.96]',
+};
+
+export function Reveal({
+  children,
+  className = '',
+  delayMs = 0,
+  direction = 'up',
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -33,12 +49,12 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
     <div
       ref={ref}
       style={{
-        transitionDuration: '720ms',
-        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        transitionDuration: '820ms',
+        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
         transitionDelay: `${delayMs}ms`,
       }}
-      className={`transition-[opacity,transform] ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+      className={`transition-[opacity,transform] will-change-transform ${
+        visible ? 'opacity-100 translate-y-0 translate-x-0 scale-100' : `opacity-0 ${HIDDEN_TRANSFORM[direction]}`
       } ${className}`}
     >
       {children}

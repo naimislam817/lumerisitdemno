@@ -1,8 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#183D35" />
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#17284A" />
+      <stop offset="100%" stop-color="#070D19" />
+    </radialGradient>
+    <linearGradient id="starGrad" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4C9" />
+      <stop offset="50%" stop-color="#F5C451" />
+      <stop offset="100%" stop-color="#D49522" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bgGlow)" />
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="14.75" stroke="#8FB2E6" stroke-opacity="0.35" stroke-width="1.5" />
   <path
-    d="M32 10C34.2 24.4 39.6 29.8 54 32C39.6 34.2 34.2 39.6 32 54C29.8 39.6 24.4 34.2 10 32C24.4 29.8 29.8 24.4 32 10Z"
-    fill="#C58D70"
+    filter="url(#glow)"
+    d="M32 9C34.4 23.8 40.2 29.6 55 32C40.2 34.4 34.4 40.2 32 55C29.6 40.2 23.8 34.4 9 32C23.8 29.6 29.6 23.8 32 9Z"
+    fill="url(#starGrad)"
   />
-  <circle cx="32" cy="32" r="3.5" fill="#D4E5A5" />
+  <circle cx="32" cy="32" r="3.4" fill="#A7C4EE" />
 </svg>

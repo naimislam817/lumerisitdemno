@@ -4,14 +4,13 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { CommandPalette } from '../components/CommandPalette';
 import { ThemeCustomizer } from '../components/ThemeCustomizer';
+import { ScrollProgressBar } from '../components/MotionPrimitives';
 import { applyPaletteToDocument, loadSavedPalette } from '../data/themePresets';
 
 export default function RootLayout() {
   const [searchParams] = useSearchParams();
   const [cmdOpen, setCmdOpen] = useState(false);
-  const [studioOpen, setStudioOpen] = useState(
-    () => import.meta.env.DEV || searchParams.get('studio') === '1',
-  );
+  const [studioOpen, setStudioOpen] = useState(() => searchParams.get('studio') === '1');
   const navigation = useNavigation();
   const location = useLocation();
   const isNavigating = navigation.state === 'loading';
@@ -49,10 +48,12 @@ export default function RootLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-ivory text-charcoal">
+      <ScrollProgressBar />
+
       {isNavigating && (
         <div
           aria-hidden="true"
-          className="fixed top-0 inset-x-0 z-50 h-0.5 bg-clay animate-pulse"
+          className="fixed top-0 inset-x-0 z-50 h-0.5 bg-gradient-to-r from-[#fff0be] via-[#f5c451] to-[#8fb2e6] animate-pulse"
         />
       )}
 

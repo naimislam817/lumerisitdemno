@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { INDUSTRIES, SERVICES, type EngagementType } from '../data/agency';
+import { AuroraBackdrop } from './MotionPrimitives';
 
 const ENGAGEMENTS: { id: EngagementType; subtitle: string }[] = [
   { id: 'Focused Remote Task', subtitle: 'Targeted fix, patch, or milestone' },
@@ -62,13 +63,13 @@ export function ScopeEstimator() {
   )}&brief=${encodeURIComponent(composedBrief)}`;
 
   return (
-    <div className="bg-surface border border-outline p-5 sm:p-10">
+    <div className="rounded-[24px] bg-surface border border-outline p-5 sm:p-10 shadow-[0_22px_56px_-26px_rgba(11,19,36,0.2)]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-6 sm:pb-8 border-b border-outline items-end">
         <div className="lg:col-span-7">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-clay-ink">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-sapphire font-medium">
             Interactive Project Planner
           </span>
-          <h3 className="font-display text-3xl sm:text-4xl text-charcoal mt-1">
+          <h3 className="font-display text-3xl sm:text-4xl font-semibold text-charcoal mt-1 tracking-tight">
             Shape your project brief.
           </h3>
         </div>
@@ -91,14 +92,14 @@ export function ScopeEstimator() {
                     key={item.id}
                     type="button"
                     onClick={() => setEngagement(item.id)}
-                    className={`text-left p-3.5 border transition-colors cursor-pointer ${
+                    className={`text-left p-4 rounded-xl border transition-all cursor-pointer ${
                       active
-                        ? 'bg-forest text-white border-forest'
-                        : 'bg-ivory/60 text-charcoal border-outline hover:border-forest'
+                        ? 'bg-forest text-white border-forest shadow-md'
+                        : 'bg-ivory/70 text-charcoal border-outline hover:border-sapphire/60'
                     }`}
                   >
                     <p className="text-sm font-semibold">{item.id}</p>
-                    <p className={`text-xs mt-0.5 ${active ? 'text-sage' : 'text-on-surface-variant'}`}>
+                    <p className={`text-xs mt-0.5 ${active ? 'text-[#a3c0e8]' : 'text-on-surface-variant'}`}>
                       {item.subtitle}
                     </p>
                   </button>
@@ -116,7 +117,7 @@ export function ScopeEstimator() {
                 id="plan-service"
                 value={serviceSlug}
                 onChange={(e) => setServiceSlug(e.target.value)}
-                className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                className="w-full min-h-[46px] rounded-xl border border-outline bg-ivory/70 px-3.5 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
               >
                 {SERVICES.map((s) => (
                   <option key={s.slug} value={s.slug}>
@@ -134,7 +135,7 @@ export function ScopeEstimator() {
                 id="plan-industry"
                 value={industrySlug}
                 onChange={(e) => setIndustrySlug(e.target.value)}
-                className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                className="w-full min-h-[46px] rounded-xl border border-outline bg-ivory/70 px-3.5 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
               >
                 {INDUSTRIES.map((ind) => (
                   <option key={ind.slug} value={ind.slug}>
@@ -157,10 +158,10 @@ export function ScopeEstimator() {
                     key={obj}
                     type="button"
                     onClick={() => toggleObjective(obj)}
-                    className={`px-3.5 py-2 min-h-[38px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                    className={`px-3.5 py-2 min-h-[38px] rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                       active
-                        ? 'bg-lime text-charcoal border-forest'
-                        : 'bg-surface text-on-surface-variant border-outline hover:border-forest'
+                        ? 'bg-lime text-[#070d19] border-[#c89226] shadow-xs'
+                        : 'bg-surface text-on-surface-variant border-outline hover:border-sapphire'
                     }`}
                   >
                     {obj}
@@ -179,7 +180,7 @@ export function ScopeEstimator() {
                 id="plan-timeline"
                 value={timeline}
                 onChange={(e) => setTimeline(e.target.value)}
-                className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                className="w-full min-h-[46px] rounded-xl border border-outline bg-ivory/70 px-3.5 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
               >
                 {TIMELINES.map((t) => (
                   <option key={t} value={t}>
@@ -197,7 +198,7 @@ export function ScopeEstimator() {
                 id="plan-channel"
                 value={channel}
                 onChange={(e) => setChannel(e.target.value as typeof channel)}
-                className="w-full min-h-[44px] border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+                className="w-full min-h-[46px] rounded-xl border border-outline bg-ivory/70 px-3.5 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
               >
                 <option value="Direct (lumerisit.com.au)">Direct (lumerisit.com.au)</option>
                 <option value="Fiverr">Fiverr Milestone</option>
@@ -216,37 +217,38 @@ export function ScopeEstimator() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Existing systems, integrations (Xero, Shopify, POS), or branch requirements..."
-              className="w-full border border-outline bg-ivory/60 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
+              className="w-full rounded-xl border border-outline bg-ivory/70 px-3.5 py-2.5 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
             />
           </div>
         </div>
 
-        <div className="lg:col-span-5 bg-forest text-ivory p-7 flex flex-col justify-between gap-6">
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center justify-between border-b border-sage/25 pb-3">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-lime">
+        <div className="relative lg:col-span-5 rounded-[20px] overflow-hidden bg-forest-deep text-ivory p-7 flex flex-col justify-between gap-6 border border-[#8fb2e6]/25 shadow-xl">
+          <AuroraBackdrop intensity="subtle" showGrid={false} showStars={false} />
+          <div className="relative z-10 flex flex-col gap-5">
+            <div className="flex items-center justify-between border-b border-white/15 pb-3">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#f6d57a]">
                 Live Project Brief
               </span>
-              <span className="font-mono text-[11px] text-sage">{selectedService.num}</span>
+              <span className="font-mono text-[11px] text-[#8fb2e6]">{selectedService.num}</span>
             </div>
 
-            <div className="flex flex-col gap-3.5 text-sm divide-y divide-sage/20">
+            <div className="flex flex-col gap-3.5 text-sm divide-y divide-white/10">
               <div className="pb-2">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-sage">Engagement &amp; Channel</p>
-                <p className="font-semibold text-ivory mt-0.5">{engagement} · {channel}</p>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#8fb2e6]">Engagement &amp; Channel</p>
+                <p className="font-semibold text-[#fff8eb] mt-0.5">{engagement} · {channel}</p>
               </div>
               <div className="pt-2 pb-2">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-sage">Focus Area</p>
-                <p className="font-semibold text-ivory mt-0.5">{selectedService.title}</p>
-                <p className="text-xs text-sage mt-0.5">Sector: {selectedIndustry.name}</p>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#8fb2e6]">Focus Area</p>
+                <p className="font-semibold text-[#fff8eb] mt-0.5">{selectedService.title}</p>
+                <p className="text-xs text-[#a3c0e8] mt-0.5">Sector: {selectedIndustry.name}</p>
               </div>
               <div className="pt-2 pb-2">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-sage">Selected Objectives</p>
-                <p className="text-xs text-ivory mt-1">{objectives.join(' · ')}</p>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#8fb2e6]">Selected Objectives</p>
+                <p className="text-xs text-[#fff4da] mt-1">{objectives.join(' · ')}</p>
               </div>
               <div className="pt-2">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-sage">Recommended Deliverables</p>
-                <ul className="mt-1.5 flex flex-col gap-1 text-xs text-sage">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#8fb2e6]">Recommended Deliverables</p>
+                <ul className="mt-1.5 flex flex-col gap-1 text-xs text-[#b8cef0]">
                   {selectedService.deliverables.map((d) => (
                     <li key={d}>— {d}</li>
                   ))}
@@ -255,13 +257,13 @@ export function ScopeEstimator() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 pt-3 border-t border-sage/25">
-            <p className="text-[11px] text-sage">
+          <div className="relative z-10 flex flex-col gap-3 pt-3 border-t border-white/15">
+            <p className="text-[11px] text-[#a3c0e8]">
               Scope, milestones, and investment are confirmed in writing after discovery.
             </p>
             <Link
               to={contactHref}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-sm bg-lime text-charcoal text-sm font-semibold hover:brightness-95 transition"
+              className="btn-shimmer inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-[#fff0be] via-[#f5c451] to-[#e5a932] text-[#070d19] text-sm font-bold transition-all shadow-[0_0_24px_rgba(245,196,81,0.3)]"
             >
               <span>Continue With This Brief</span>
               <ArrowRight className="w-4 h-4" />

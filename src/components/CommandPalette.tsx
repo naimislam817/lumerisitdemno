@@ -68,18 +68,18 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start justify-center pt-20 px-4"
+      className="fixed inset-0 z-50 bg-[#050a14]/70 backdrop-blur-md flex items-start justify-center pt-20 px-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Quick navigation"
     >
       <div
-        className="w-full max-w-xl bg-surface border border-outline rounded-md shadow-2xl overflow-hidden"
+        className="modal-enter w-full max-w-xl rounded-2xl glass-dark border border-[#8fb2e6]/25 shadow-2xl overflow-hidden text-ivory"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-outline bg-ivory/60">
-          <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/12 bg-white/[0.03]">
+          <Search className="w-4 h-4 text-[#f6d57a] shrink-0" />
           <input
             autoFocus
             value={query}
@@ -88,36 +88,36 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               if (e.key === 'Enter' && results[0]) go(results[0].to);
             }}
             placeholder="Jump to a service (ERP, Pharmacy, Boutique, Networks, Tasks)..."
-            className="w-full bg-transparent text-sm text-charcoal placeholder:text-on-surface-variant focus:outline-none"
+            className="w-full bg-transparent text-sm text-[#fff8eb] placeholder:text-[#8fb2e6]/70 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close quick jump"
-            className="p-1 rounded-sm text-on-surface-variant hover:text-charcoal cursor-pointer"
+            className="p-1.5 rounded-lg text-[#a3c0e8] hover:text-[#fff8eb] hover:bg-white/10 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto divide-y divide-outline">
+        <div className="max-h-80 overflow-y-auto divide-y divide-white/8">
           {results.length === 0 ? (
-            <p className="p-5 text-sm text-on-surface-variant">No matches found. Try "ERP", "Boutique", "Pharmacy", or "Networks".</p>
+            <p className="p-5 text-sm text-[#a3c0e8]">No matches found. Try &quot;ERP&quot;, &quot;Boutique&quot;, &quot;Pharmacy&quot;, or &quot;Networks&quot;.</p>
           ) : (
             results.map((item) => (
               <button
                 key={`${item.group}-${item.label}`}
                 type="button"
                 onClick={() => go(item.to)}
-                className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-mist transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-white/[0.07] transition-colors cursor-pointer"
               >
                 <div>
-                  <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-clay-ink">
+                  <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-[#f6d57a]">
                     {item.group}
                   </span>
-                  <p className="text-sm font-medium text-charcoal">{item.label}</p>
+                  <p className="text-sm font-medium text-[#fff8eb]">{item.label}</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-on-surface-variant shrink-0" />
+                <ArrowRight className="w-4 h-4 text-[#8fb2e6] shrink-0" />
               </button>
             ))
           )}
